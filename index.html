@@ -1,0 +1,2063 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎆 2027 새해 연하장 (시안)</title>
+<style>
+@font-face {
+  font-family: 'Masa Boo';
+  src: url('assets/MasaBoo.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg: #F5ECE3;
+  --stripe: #C8D4E4;
+  --theme: #6C2722;
+  --theme-dark: #4D1915;
+  --paper: #F5ECE3;
+  --ink: #2A1C1A;
+  --ink-soft: #6C2722;
+  --line: rgba(108, 39, 34, 0.2);
+  --pill: #18181A;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--stripe) 0px,
+    var(--stripe) 11px,
+    var(--bg) 11px,
+    var(--bg) 21.5px
+  );
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  display: flex;
+  justify-content: center;
+  padding: 18px 14px calc(36px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+.phone {
+  width: 100%;
+  max-width: 410px;
+  min-height: calc(100vh - 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.top-header {
+  text-align: center;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.figma-title-letter {
+  width: 178px;
+  max-width: 60%;
+  height: auto;
+  display: block;
+}
+.figma-title-badge {
+  background: var(--theme);
+  padding: 5px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.figma-title-2027 {
+  width: 112px;
+  height: auto;
+  display: block;
+}
+.heart-card {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 344 / 490;
+  background: var(--bg);
+  position: relative;
+  box-shadow: 0 14px 28px rgba(42, 20, 18, 0.18);
+}
+.heart-frame-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 1;
+}
+.heart-card-body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.figma-cd-title-img {
+  position: absolute;
+  left: 24.7%;
+  top: 10.4%;
+  width: 50.6%;
+  height: auto;
+  display: block;
+}
+.figma-cd-sub-img {
+  position: absolute;
+  left: 27.9%;
+  top: 18.6%;
+  width: 44.2%;
+  height: auto;
+  display: block;
+}
+.figma-cd-ready-head {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 10.4%;
+  text-align: center;
+}
+.figma-cd-ready-tag {
+  font-family: 'Masa Boo', Pretendard, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--theme);
+  margin-bottom: 10px;
+}
+.figma-cd-ready-sub {
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(108, 39, 34, 0.50);
+  margin: 0;
+}
+
+.step {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp 300ms ease-out;
+}
+.step.active { display: flex; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.b-frame {
+  width: 100%;
+  background: var(--theme);
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(25, 15, 18, 0.16);
+}
+.b-inner {
+  background: var(--paper);
+  padding: 26px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.mini-tag {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--theme);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.serif-h {
+  font-family: Hahmlet, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.4;
+}
+/* Step 1: Tear-off Vintage Calendar 2026 -> 2027 */
+.cal-wrap {
+  position: absolute;
+  left: 15.7%;
+  top: 40.6%;
+  width: 68.3%;
+  height: 42.7%;
+  perspective: 900px;
+  user-select: none;
+  touch-action: none;
+}
+.cal-base, .cal-top {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.cal-box-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 0;
+}
+.cal-top-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+}
+.cal-rings {
+  position: absolute;
+  top: -7.5%;
+  left: 9%;
+  right: 9%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 5;
+  pointer-events: none;
+}
+.cal-ring {
+  width: 8px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--theme);
+}
+.cal-bye-img { width: 47%; height: auto; display: block; margin-bottom: 2%; }
+.cal-31-img { width: 43%; height: auto; display: block; margin: 1% 0 5%; }
+.cal-line-img { width: 88%; height: auto; display: block; margin: 1% 0 5%; }
+.cal-seal-img { width: 60%; height: auto; display: block; }
+.cal-hint-img {
+  position: absolute;
+  left: 25.6%;
+  top: 88.2%;
+  width: 48.5%;
+  height: auto;
+  display: block;
+}
+.cal-msg {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 88%;
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.cal-base {
+  z-index: 1;
+  background: transparent;
+  cursor: pointer;
+}
+.cal-base-hello {
+  font-family: 'Masa Boo', Pretendard, sans-serif;
+  font-size: 20px;
+  color: rgba(108, 39, 34, 0.45);
+  margin-bottom: 2%;
+}
+.cal-base-01 {
+  font-family: 'Masa Boo', Pretendard, sans-serif;
+  font-size: 76px;
+  line-height: 0.92;
+  color: var(--theme);
+  margin: 2% 0 6%;
+}
+.cal-base-hny {
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(108, 39, 34, 0.45);
+}
+.cal-month {
+  font-family: "Bodoni Moda", serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--theme);
+}
+.cal-day {
+  font-family: "Bodoni Moda", serif;
+  font-size: 74px;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--theme);
+  margin: 6px 0;
+}
+.cal-year {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+.cal-top {
+  z-index: 3;
+  cursor: grab;
+  transform-origin: 50% 0%;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease;
+  filter: drop-shadow(0 8px 14px rgba(42, 20, 18, 0.18));
+}
+.cal-top.dragging { transition: none; cursor: grabbing; }
+.cal-top.torn {
+  transform: translate(28px, 175px) rotate(14deg) rotateX(-25deg) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+.cal-tear-line {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  border-top: 1.5px dashed rgba(107, 20, 29, 0.45);
+  padding-top: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--theme);
+  letter-spacing: 0.06em;
+}
+.cal-base { z-index: 1; background: #FFFDF8; }
+.cal-base .cal-day { color: var(--theme-dark); }
+.cal-msg { font-size: 11px; color: var(--ink-soft); margin-top: 6px; }
+.cal-top.locked {
+  cursor: not-allowed;
+  filter: saturate(0.85);
+}
+.cal-lock-badge {
+  position: absolute;
+  inset: 4px;
+  border-radius: 10px;
+  background: rgba(255, 251, 248, 0.80);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--theme);
+  z-index: 4;
+}
+.cal-top:not(.locked) .cal-lock-badge { display: none; }
+.cd-board {
+  position: absolute;
+  left: 15.7%;
+  top: 23.7%;
+  width: 68.6%;
+  height: 11.6%;
+  display: flex;
+  justify-content: space-between;
+  gap: 3%;
+}
+.cd-board.hidden { display: none; }
+.cd-cell {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background: transparent;
+  padding: 4px 2px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.cd-cell-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 0;
+}
+.cd-num, .cd-lbl { position: relative; z-index: 1; }
+.cd-num {
+  font-family: 'Masa Boo', "Jua", Pretendard, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--theme);
+  line-height: 1.0;
+}
+.cd-lbl {
+  font-family: 'Masa Boo', Pretendard, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(108, 39, 34, 0.55);
+  margin-top: 3px;
+}
+.demo-toggle {
+  display: none;
+  margin-top: 12px;
+  appearance: none;
+  border: 1px dashed rgba(107, 20, 29, 0.45);
+  background: transparent;
+  color: var(--theme);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.name-err {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #FFF3F3;
+  border: 1px dashed var(--theme);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--theme);
+}
+.name-err.show { display: block; }
+.fallback-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.name-figma-frame {
+  position: relative;
+  width: 100%;
+  max-width: 332px;
+  aspect-ratio: 996 / 1308;
+  filter: drop-shadow(0 14px 26px rgba(45, 10, 15, 0.22));
+}
+.name-figma-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+.name-figma-input {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 47.5%;
+  height: 10.5%;
+  border: none;
+  outline: none;
+  background: transparent;
+  text-align: center;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2B2421;
+  letter-spacing: -0.02em;
+  border-radius: 6px;
+}
+.name-figma-input:focus,
+.name-figma-input.has-value {
+  background: #F5EDE3;
+}
+.name-figma-btn {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 61.5%;
+  height: 9.5%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+  z-index: 3;
+}
+.name-figma-btn:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+.name-field {
+  width: 100%;
+  appearance: none;
+  border: none;
+  border-bottom: 1.5px solid var(--theme);
+  background: transparent;
+  padding: 12px 8px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: center;
+  outline: none;
+  margin-top: 16px;
+}
+.name-field::placeholder { color: #B4ACA3; }
+.chip-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Step 2.5: Cream Envelope + Red Wax Seal + Burgundy Lace Letter Peek */
+.env-stage {
+  width: 100%;
+  height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1000px;
+}
+.env-wrap {
+  position: relative;
+  width: 300px;
+  aspect-ratio: 3 / 2;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+}
+.env-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  z-index: 3;
+  filter: drop-shadow(0 18px 34px rgba(45, 25, 18, 0.22));
+}
+.env-letter-peek {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 14%;
+  aspect-ratio: 996 / 567;
+  filter: drop-shadow(0 8px 18px rgba(45, 10, 15, 0.22));
+  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+.env-letter-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.env-wrap.rise .env-letter-peek {
+  transform: translateY(-94px) scale(1.0);
+  z-index: 4;
+}
+.env-seal-img {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 82px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(70, 10, 15, 0.34));
+  transition: transform 460ms ease-out, opacity 380ms ease;
+}
+.env-wrap.unsealed .env-seal-img {
+  transform: translate(-50%, -80%) scale(1.24) rotate(-16deg);
+  opacity: 0;
+}
+.env-caption {
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+/* Step 3: Folded Lace Card -> 3D Unfold Letter Inside (Figma PNG) */
+.hint-pill { font-size: 11px; color: var(--ink-soft); margin-bottom: 10px; }
+.tilt-stage {
+  width: 100%;
+  perspective: 1200px;
+  touch-action: none;
+  cursor: grab;
+}
+.tilt-stage:active { cursor: grabbing; }
+.tilt-card {
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilt-card.dragging { transition: none; }
+
+.folded-lace-card {
+  width: 100%;
+  filter: drop-shadow(0 14px 26px rgba(45, 10, 15, 0.22));
+  cursor: pointer;
+  position: relative;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+.folded-lace-card:active { transform: scale(0.98); }
+.folded-lace-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.lace-tap-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 251, 0.9);
+  color: #6B141D;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+}
+
+.unfolded-wrap {
+  display: none;
+  width: 100%;
+  filter: drop-shadow(0 14px 26px rgba(45, 10, 15, 0.22));
+  transform-origin: center top;
+  animation: unfoldLetter 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  position: relative;
+}
+.unfolded-wrap.show { display: block; }
+@keyframes unfoldLetter {
+  0% { opacity: 0.35; transform: rotateX(-58deg) scaleY(0.75); }
+  100% { opacity: 1; transform: rotateX(0deg) scaleY(1); }
+}
+.letter-bg-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.letter-overlay-to {
+  position: absolute;
+  left: 16.0%;
+  top: 20.4%;
+  font-family: Pretendard, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #6B3234;
+  text-align: left;
+  line-height: 1;
+}
+.letter-overlay-body {
+  position: absolute;
+  left: 9.5%;
+  right: 9.5%;
+  top: 37%;
+  bottom: 11%;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #4A2728;
+  text-align: left;
+  white-space: pre-line;
+  overflow-y: auto;
+}
+.tarot-figma-frame {
+  position: relative;
+  width: 100%;
+  filter: drop-shadow(0 14px 26px rgba(45, 10, 15, 0.22));
+}
+.tarot-figma-frame > img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.tarot-figma-overlay {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 33%;
+  bottom: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+.tarot-face-back {
+  padding: 0 !important;
+  overflow: hidden;
+  background: transparent !important;
+  border: none !important;
+}
+.tarot-face-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+}
+.omt-figma-frame {
+  position: relative;
+  width: 100%;
+  filter: drop-shadow(0 14px 26px rgba(45, 10, 15, 0.22));
+}
+.omt-figma-frame > img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.omt-from-name {
+  position: absolute;
+  left: 17.5%;
+  top: 26.1%;
+  font-family: Pretendard, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #6B3234;
+}
+.omt-compose {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 37%;
+  bottom: 7.5%;
+  background: #F5EDE3;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 8px;
+  z-index: 4;
+}
+.omt-compose.show { display: flex; }
+.omt-compose label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6B141D;
+  text-align: left;
+}
+.omt-compose input,
+.omt-compose textarea {
+  width: 100%;
+  border: 1px solid rgba(107, 20, 29, 0.25);
+  border-radius: 8px;
+  background: #FFFDFB;
+  padding: 8px 10px;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 12.5px;
+  color: #2B2421;
+  outline: none;
+  resize: none;
+}
+.omt-compose input:focus,
+.omt-compose textarea:focus {
+  border-color: #6B141D;
+}
+.omt-compose textarea { flex: 1; min-height: 74px; line-height: 1.5; }
+.omt-submit-btn {
+  border: none;
+  border-radius: 999px;
+  background: #232325;
+  color: #FFFFFF;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.omt-submit-btn:disabled { opacity: 0.5; }
+.omt-done-box {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 37%;
+  bottom: 7.5%;
+  background: #F5EDE3;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  z-index: 5;
+}
+.omt-done-box.show { display: flex; }
+.omt-done-box h4 { margin: 0; font-size: 16px; color: #6B141D; }
+.omt-done-box p { margin: 0; font-size: 12.5px; color: #5C4E4B; line-height: 1.55; }
+.omt-hit-btn {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 66.5%;
+  height: 11%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+}
+.lace-inner {
+  width: 100%;
+  height: 100%;
+  background: #FFFDFB;
+  border: 3px dotted #6B141D;
+  box-shadow: inset 0 0 0 4px #FFFDFB, inset 0 0 0 5.5px rgba(107, 20, 29, 0.38);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  position: relative;
+}
+.lace-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(107, 20, 29, 0.45);
+  border-radius: 50% 0 50% 50%;
+  pointer-events: none;
+}
+.lace-corner.tl { top: 6px; left: 6px; transform: rotate(0deg); }
+.lace-corner.tr { top: 6px; right: 6px; transform: rotate(90deg); }
+.lace-corner.br { bottom: 6px; right: 6px; transform: rotate(180deg); }
+.lace-corner.bl { bottom: 6px; left: 6px; transform: rotate(270deg); }
+.lace-script {
+  font-family: "Bodoni Moda", Hahmlet, serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #6B141D;
+  line-height: 1.3;
+  text-align: center;
+}
+.lace-tap-hint {
+  margin-top: 10px;
+  font-size: 10.5px;
+  color: rgba(107, 20, 29, 0.65);
+  letter-spacing: 0.04em;
+}
+
+/* Unfolded Letter Inside (Figma IMG_5749) */
+.unfolded-wrap.show { display: block; }
+@keyframes unfoldLetter {
+  0% { opacity: 0.35; transform: rotateX(-58deg) scaleY(0.75); }
+  100% { opacity: 1; transform: rotateX(0deg) scaleY(1); }
+}
+.postcard-body {
+  background: #F6EFE6;
+  padding: 18px 16px 20px;
+  text-align: left;
+  position: relative;
+}
+.pc-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.pc-first-letter {
+  font-family: "Bodoni Moda", Hahmlet, serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #6B141D;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.pc-year-pill {
+  display: inline-block;
+  background: #6B141D;
+  color: #FFFFFF;
+  font-family: 'Masa Boo', Pretendard, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  padding: 3px 14px;
+}
+.stamp {
+  width: 56px;
+  height: 64px;
+  border: 1.5px solid #6B141D;
+  background: #F8F3EC;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #6B141D;
+  text-align: center;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  position: relative;
+}
+.stamp:active { transform: scale(0.92); }
+.stamp-mark {
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid #6B141D;
+  border-radius: 50%;
+  font-size: 8px;
+  color: #6B141D;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(1.4) rotate(-14deg);
+  transition: all 220ms ease-out;
+  pointer-events: none;
+  background: rgba(246, 239, 230, 0.88);
+}
+.stamp.stamped .stamp-mark { opacity: 0.92; transform: scale(1) rotate(-14deg); }
+.refold-btn {
+  margin-top: 8px;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pc-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 12px; align-items: start; }
+.mini-polaroid {
+  background: #FFFFFF;
+  padding: 6px 6px 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: rotate(-2deg);
+  cursor: pointer;
+}
+.mini-pic {
+  height: 82px;
+  background: linear-gradient(140deg, #E8DCD0, #D5BCAE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+.ruled-letter {
+  font-size: 12.5px;
+  line-height: 22px;
+  color: var(--ink);
+  white-space: pre-line;
+  background-image: repeating-linear-gradient(to bottom, transparent, transparent 21px, rgba(0, 0, 0, 0.1) 21px, rgba(0, 0, 0, 0.1) 22px);
+  padding-bottom: 4px;
+}
+.pc-to { font-weight: 700; color: var(--theme); margin-bottom: 4px; font-size: 13px; }
+.pc-from { text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 8px; }
+
+/* Arc Fan Tarot Deck */
+.tarot-stage {
+  position: relative;
+  width: 100%;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  perspective: 1000px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.tarot-card {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 82px;
+  height: 132px;
+  margin-left: -41px;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+  transform-origin: center center;
+  transform: translateX(0px) scale(0.9);
+  opacity: 0;
+  cursor: pointer;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.tarot-stage.dragging .tarot-card {
+  transition: none;
+}
+.tarot-face-back, .tarot-face-front {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tarot-face-back {
+  border: 1px solid rgba(217, 182, 117, 0.55);
+  background: radial-gradient(circle at center, rgba(217,182,117,0.14) 0%, transparent 70%);
+}
+.tarot-face-front {
+  display: none;
+  background: #FCFBF7;
+  border: 1.5px solid var(--theme);
+  color: var(--theme);
+  padding: 6px 4px;
+  text-align: center;
+}
+.tarot-card.spread { opacity: 1; }
+.tarot-card.picked {
+  transform: translateY(-28px) rotate(0deg) scale(1.22) !important;
+  z-index: 20 !important;
+  background: #FCFBF7;
+  border-color: var(--theme);
+  cursor: default;
+}
+.tarot-card.picked .tarot-face-back { display: none; }
+.tarot-card.picked .tarot-face-front { display: flex; }
+.tarot-card.dim {
+  opacity: 0.22;
+  transform: scale(0.88);
+  pointer-events: none;
+}
+
+.fortune-reveal {
+  display: none;
+  width: 100%;
+  margin-top: 2px;
+  padding: 10px 10px;
+  background: #FCFBF7;
+  border-top: 1px dashed var(--theme);
+  border-bottom: 1px dashed var(--theme);
+  text-align: left;
+  animation: fadeUp 300ms ease-out;
+}
+.fortune-reveal.show { display: block; }
+.picked-tarot-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.picked-tarot-mini {
+  width: 50px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.5px solid #6B141D;
+  background: #FFFDFB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 3px;
+  color: #6B141D;
+  box-shadow: 0 4px 10px rgba(45, 10, 15, 0.14);
+}
+.picked-tarot-meta { flex: 1; min-width: 0; }
+.picked-tarot-sub { font-size: 10px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.04em; margin-bottom: 2px; }
+.fortune-kw { font-family: Hahmlet, serif; font-size: 14.5px; font-weight: 700; color: var(--theme); text-align: left; margin-bottom: 0; }
+.fortune-grid { display: flex; flex-direction: column; gap: 4.5px; }
+.f-row { font-size: 11px; line-height: 1.42; color: var(--ink); }
+.f-row b { color: var(--theme); margin-right: 4px; }
+
+.dock {
+  margin-top: 14px;
+  background: var(--pill);
+  border-radius: 999px;
+  padding: 6px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.dock-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.dock-btn.active { background: #FFFFFF; color: #111214; }
+.dock-btn.accent { background: var(--theme); color: #FFFFFF; }
+.dock-btn:active { transform: scale(.96); }
+
+.particle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 18px;
+  z-index: 50;
+  animation: popFly 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes popFly {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); }
+}
+.share-url-box {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--ink);
+  word-break: break-all;
+  user-select: text;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 12, 12, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px calc(32px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.modal.open { display: flex; }
+.modal img { max-width: 100%; max-height: 62vh; width: auto; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+.modal p { font-size: 12.5px; color: rgba(255,255,255,0.85); margin: 16px 0 14px; text-align: center; }
+.toast {
+  position: fixed;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pill);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: none;
+  z-index: 30;
+}
+.toast.show { display: block; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="top-header">
+    <img class="figma-title-letter" src="assets/title-letter.png" alt="A Letter,">
+    <div class="figma-title-badge">
+      <img class="figma-title-2027" src="assets/title-2027.png" alt="2027">
+    </div>
+  </header>
+
+  <!-- 1. 카운트다운 & 2026 -> 2027 달력 뜯기 오프닝 -->
+  <section class="step active" id="step1">
+    <div class="heart-card">
+      <img class="heart-frame-bg" src="assets/heart-frame.png" alt="">
+      <div class="heart-card-body">
+        <div id="step1LockedHead">
+          <img class="figma-cd-title-img" src="assets/cd-title.png" alt="COUNTDOWN TO 2027">
+          <img class="figma-cd-sub-img" src="assets/cd-sub.png" alt="27년도까지 조금만 기다려주세요!">
+        </div>
+        <div id="step1ReadyHead" class="figma-cd-ready-head" style="display:none;">
+          <div class="figma-cd-ready-tag">WELCOME TO 2027</div>
+          <h2 class="figma-cd-ready-sub">2027.01.01</h2>
+        </div>
+        <div class="cd-board" id="cdBoard">
+          <div class="cd-cell"><img class="cd-cell-bg" src="assets/cd-box.png" alt=""><div class="cd-num" id="dNum">00</div><div class="cd-lbl">DAYS</div></div>
+          <div class="cd-cell"><img class="cd-cell-bg" src="assets/cd-box.png" alt=""><div class="cd-num" id="hNum">00</div><div class="cd-lbl">HRS</div></div>
+          <div class="cd-cell"><img class="cd-cell-bg" src="assets/cd-box.png" alt=""><div class="cd-num" id="mNum">00</div><div class="cd-lbl">MIN</div></div>
+          <div class="cd-cell"><img class="cd-cell-bg" src="assets/cd-box.png" alt=""><div class="cd-num" id="sNum">00</div><div class="cd-lbl">SEC</div></div>
+        </div>
+        <div class="cal-wrap" id="calWrap">
+          <div class="cal-rings"><div class="cal-ring"></div><div class="cal-ring"></div></div>
+          <div class="cal-base" id="calBase">
+            <img class="cal-box-bg" src="assets/cal-box.png" alt="">
+            <div class="cal-top-inner">
+              <div class="cal-base-hello">HELLO 2027</div>
+              <div class="cal-base-01">01</div>
+              <img class="cal-line-img" src="assets/cal-line.png" alt="">
+              <div class="cal-base-hny">HAPPY NEW YEAR!</div>
+            </div>
+          </div>
+          <div class="cal-top locked" id="calTop">
+            <div class="cal-lock-badge">
+              <span style="font-size:22px;">🔒</span>
+              <span>2027.01.01 00:00 오픈</span>
+            </div>
+            <img class="cal-box-bg" src="assets/cal-box.png" alt="">
+            <div class="cal-top-inner">
+              <img class="cal-bye-img" src="assets/cal-bye.png" alt="BYE 2026">
+              <img class="cal-31-img" src="assets/cal-31.png" alt="31">
+              <img class="cal-line-img" src="assets/cal-line.png" alt="">
+              <img class="cal-seal-img" id="calSealImg" src="assets/cal-seal.png" alt="Do not open before 2027">
+              <div class="cal-tear-line" id="calTearLine" style="display:none; position:static; border:none; padding:0;">▼ 아래로 쓱 당기거나 탭해서 뜯기</div>
+            </div>
+          </div>
+        </div>
+        <img class="cal-hint-img" id="calHintImg" src="assets/cal-hint.png" alt="새해가 되면 캘린더를 뜯을 수 있어요!">
+        <div class="cal-msg" id="calMsg" style="display:none;">캘린더를 눌러서 편지 열어보기!</div>
+      </div>
+    </div>
+    <button class="demo-toggle" id="demoUnlockBtn" type="button">⏰ 27년 00시 미리 체험하기 (시안용)</button>
+  </section>
+
+  <!-- 2. 이름 입력 -->
+  <section class="step" id="step2">
+    <div class="name-figma-frame">
+      <img class="name-figma-bg" src="assets/name-input.png" alt="이름 입력">
+      <input class="name-figma-input" id="friendName" type="text" maxlength="15" autocomplete="off" aria-label="이름을 입력하세요">
+      <button class="name-figma-btn" id="openEnvBtn" type="button" aria-label="편지 받아보기"></button>
+    </div>
+  </section>
+
+  <!-- 2.5 자동 봉투 오프닝 -->
+  <section class="step" id="stepOpening">
+    <div class="env-stage">
+      <div class="env-wrap" id="envWrap">
+        <div class="env-letter-peek">
+          <img src="assets/lace-cover.png" alt="접힌 편지">
+        </div>
+        <img class="env-img" src="assets/envelope.png" alt="편지 봉투">
+        <img class="env-seal-img" src="assets/wax-seal.png" alt="왁스 씰">
+      </div>
+      <div class="env-caption" id="envCaption">2027년 첫 번째 편지가 도착했어요 💌</div>
+    </div>
+  </section>
+
+  <!-- 3. 접힌 레이스 편지 -> 3D 펼쳐지는 편지지 내부 -->
+  <section class="step" id="step3">
+    <div class="hint-pill" id="step3Hint">👆 편지를 눌러 펼쳐보세요!</div>
+    <div class="tilt-stage" id="tiltStage">
+      <div class="tilt-card" id="tiltCard">
+        <div class="folded-lace-card" id="foldedLaceCard">
+          <img src="assets/lace-cover.png" alt="Just a little note for you">
+          <div class="lace-tap-badge">TAP TO UNFOLD 💌</div>
+        </div>
+        <div class="unfolded-wrap" id="unfoldedWrap">
+          <img class="letter-bg-img" id="letterBgImg" src="assets/letter-paper.png" alt="2027 편지지">
+          <div class="letter-overlay-to" id="letterTo">친구야</div>
+          <div class="letter-overlay-body" id="letterBody"></div>
+          <div id="stampBtn" style="position:absolute;right:7%;top:15%;width:18%;height:16%;cursor:pointer;" title="소인 찍기"></div>
+        </div>
+        <img id="preloadTallLetter" src="assets/letter-paper-tall.png" alt="" style="display:none;">
+      </div>
+    </div>
+    <button class="refold-btn" id="refoldBtn" type="button" style="display:none;">편지 겉면 다시 보기</button>
+
+    <div class="dock">
+      <button class="dock-btn" id="saveLetterPngBtn" type="button">PNG 저장</button>
+      <button class="dock-btn" id="instaGuideBtn" type="button">인스타 공유</button>
+      <button class="dock-btn accent" id="toStep4Btn" type="button">27년도 운세도 함께 보기 →</button>
+    </div>
+  </section>
+
+  <!-- 4. 2027 타로 운세 -->
+  <section class="step" id="step4">
+    <div class="tarot-figma-frame">
+      <img src="assets/tarot-bg.png" alt="Pick your 2027 Tarot">
+      <div class="tarot-figma-overlay">
+        <div class="tarot-stage" id="tarotStage"></div>
+        <div style="font-size:11px; color:var(--ink-soft); margin-top:4px;" id="tarotHint">좌우로 쓱쓱 돌려서 눈이 가는 1장을 뽑아보세요</div>
+
+        <div class="fortune-reveal" id="fortuneReveal">
+          <div class="picked-tarot-head">
+            <div class="picked-tarot-mini" id="pickedTarotMini"></div>
+            <div class="picked-tarot-meta">
+              <div class="picked-tarot-sub" id="pickedTarotSub">XIX · THE SUN</div>
+              <div class="fortune-kw" id="fortuneKw">✨ 빛나는 성취</div>
+            </div>
+          </div>
+          <div class="fortune-grid" id="fortuneDesc"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dock">
+      <button class="dock-btn" id="savePngBtn" type="button">PNG 저장</button>
+      <button class="dock-btn active" id="toStep5Btn" type="button">다음 →</button>
+    </div>
+  </section>
+
+  <!-- 5. 답장 & 공유 -->
+  <section class="step" id="step5">
+    <div class="omt-figma-frame">
+      <img src="assets/one-more-thing.png" alt="One more thing">
+      <div class="omt-from-name" id="omtFromName"></div>
+      <button class="omt-hit-btn" id="omtHitBtn" type="button" aria-label="도영에게 편지 남기기"></button>
+      <div class="omt-compose" id="omtCompose">
+        <label for="replyMsg">도영이에게 한마디 💌</label>
+        <textarea id="replyMsg" placeholder="새해 인사나 하고 싶은 말을 편하게 적어줘!"></textarea>
+        <label for="replyWish">2027년에 같이 하고 싶은 거! (선택)</label>
+        <input id="replyWish" type="text" placeholder="예: 맛있는 거 먹기, 여행 가기">
+        <button class="omt-submit-btn" id="replySubmitBtn" type="button">도영에게 답장 보내기 💌</button>
+      </div>
+      <div class="omt-done-box" id="omtDoneBox">
+        <h4>💌 도영에게 답장이 도착했어요!</h4>
+        <p>소중한 한마디 고마워!<br>2027년에도 우리 잘 지내보자 ✨</p>
+      </div>
+    </div>
+    <div class="share-url-box" id="shareUrlBox" style="margin-top:8px;"></div>
+    <div class="dock">
+      <button class="dock-btn accent" id="replyFormBtn" type="button">한마디 남기기</button>
+      <button class="dock-btn" id="shareBtn" type="button">Save &amp; Share</button>
+      <button class="dock-btn" id="restartBtn" type="button">처음으로</button>
+    </div>
+  </section>
+
+  <div style="font-size:10px; color:var(--ink-soft); opacity:0.6;">DESIGNED FOR 2027</div>
+</div>
+
+<div class="modal" id="pngModal">
+  <img id="pngImg" alt="저장용 연하장 카드">
+  <p>아래 버튼을 누르거나 이미지를 꾹 눌러 저장·공유하세요!</p>
+  <div style="display:flex;gap:8px;justify-content:center;">
+    <a class="dock-btn accent" id="pngDownloadLink" href="#" download="2027-letter.png" style="text-decoration:none;display:inline-flex;align-items:center;">📥 저장 / 공유</a>
+    <button class="dock-btn active" id="closeModalBtn" type="button">닫기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/letter-data.js"></script>
+<script>
+document.getElementById("letterBgImg").src = LETTER_DATA_URL;
+document.getElementById("preloadTallLetter").src = LETTER_TALL_DATA_URL;
+const LETTERS = {
+  '세희': {
+    body: '세희야 벌써 2027년이네 ㅋㅋㅋ\n일본 워홀 가서 혼자 지내느라 고생 많았지! 얼굴 못 본 지 오래돼서 가끔 네 생각 많이 나더라. 그래도 거기서 잘 지내는 거 보면 괜히 내가 다 뿌듯해.\n\n드디어 1월에 한국 온다니 진짜 반갑네! 오면 일본에서 있었던 얘기 들려줘 궁금해 ㅋㅋ 맛있는 것도 먹고!\n\n2027년엔 고생한 만큼 좋은 일만 많았으면 좋겠어. 타지에서 서러웠던 거 다 보상받게 올해 운 다 네가 가져가 버려. 1월에 보자!'
+  },
+  '나영': {
+    body: '나영아 벌써 2027년이네 새해 복 많이 받아!\n작년 한 해 회사 다니느라 고생 많았는데 연봉까지 올랐다니 진짜 멋있다 ㅋㅋ 열심히 버틴 보람이 있네.\n\n요즘 다이어트까지 열심히 하면서 관리하는 거 보면 대단하기도 하고! 그래도 너무 굶으면서 스트레스받진 마. 나랑 만날 땐 맛있는 거 맘 편히 먹어야지 ㅋㅋ\n\n올해는 연봉 오른 김에 회사에서 꼴 보기 싫은 사람 운까지 네 쪽으로 다 땡겨와서 더 잘 풀리자. 2027년도 파이팅!'
+  },
+  '선화': {
+    body: '선화야 벌써 2027년이네 ㅋㅋ\n작년에 회사 일 때문에 스트레스 많이 받고 지쳤었잖아. 겉으론 늘 똑부러지게 잘 해내니까 남들은 몰라도, 혼자 속으로 얼마나 애썼을지 생각하면 괜히 내가 다 속상하더라.\n\n올해는 남 눈치 보기 전에 네 마음부터 제일 먼저 챙겼으면 좋겠어! 힘든 일 있으면 혼자 담아두지 말고 나한테 툴툴거려.\n\n작년에 너 힘들게 했던 일들은 다 액땜했다 치고, 올해는 좀 이기적으로 네 편한 대로만 살자!'
+  },
+  '백해민': {
+    body: '해민아 2027년 새해 복 많이 받아 ㅋㅋㅋ\n대리 승진 진짜 축하해! 그동안 일 열심히 하더니 결국 대리까지 달았네. 역시 할 건 제대로 하네 멋있다.\n\n근데 올해는 진짜 나솔 나가는 거냐고 ㅋㅋ 나가면 내가 본방사수할 테니까 좋은 사람도 꼭 만나고 왔으면 좋겠어. 매력 넘치니까 잘될 거야!\n\n아무튼 올해는 거슬리는 애들 몫까지 다 제치고 승진운이랑 연애운 싹 다 네가 가져가라. 조만간 얼굴 보자!'
+  },
+  '소영': {
+    body: '소영아 벌써 2027년이네!\n취업 준비하느라 마음 졸이고 불안한 시간 버티느라 작년 한 해 진짜 고생 많았지. 근데 그 와중에도 너만의 낭만 잃지 않고 하루하루 예쁘게 지내는 거 보면 괜히 나까지 기분 좋아지더라.\n\n조금 돌아가는 것 같아도 네가 쌓아온 것들이랑 그 좋은 감성은 어디 안 가니까 너무 조급해하지 마. 넌 결국 잘될 거라고 생각해.\n\n취업이 뭐라고 사람 기죽이게 하냐 ㅋㅋ 올해는 네가 원하는 곳 딱 붙어서 그동안 마음 졸였던 거 10배로 보상받자!'
+  }
+};
+
+let currentUser = { name: '', body: '', kw: '', desc: '' };
+
+function burstParticles(x, y, emojis = ['✨','❤️','🎉','💌']) {
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[i % emojis.length];
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+    const dist = 50 + Math.random() * 80;
+    p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--dy', Math.sin(angle) * dist - 30 + 'px');
+    p.style.setProperty('--rot', (Math.random() * 180 - 90) + 'deg');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 950);
+  }
+}
+
+let demoUnlocked = false;
+const isPreviewMode = location.search.includes('preview=1') || !location.hostname.includes('github.io');
+
+function is2027Ready() {
+  return demoUnlocked || Date.now() >= new Date(2027, 0, 1, 0, 0, 0).getTime();
+}
+
+function syncStep1State() {
+  const ready = is2027Ready();
+  const calTopEl = document.getElementById('calTop');
+  const cdBoard = document.getElementById('cdBoard');
+  const btn = document.getElementById('demoUnlockBtn');
+  btn.style.display = isPreviewMode ? 'inline-block' : 'none';
+  const lockedHead = document.getElementById('step1LockedHead');
+  const readyHead = document.getElementById('step1ReadyHead');
+  const sealImg = document.getElementById('calSealImg');
+  const tearLine = document.getElementById('calTearLine');
+  const hintImg = document.getElementById('calHintImg');
+  const calMsg = document.getElementById('calMsg');
+  if (ready) {
+    cdBoard.classList.remove('hidden');
+    calTopEl.classList.remove('locked');
+    lockedHead.style.display = 'none';
+    readyHead.style.display = 'block';
+    sealImg.style.display = 'none';
+    tearLine.style.display = 'block';
+    hintImg.style.display = 'none';
+    calMsg.style.display = calTorn ? 'none' : 'block';
+    btn.textContent = '🔒 카운트다운으로 돌아가기 (시안용)';
+  } else {
+    cdBoard.classList.remove('hidden');
+    calTopEl.classList.add('locked');
+    lockedHead.style.display = 'block';
+    readyHead.style.display = 'none';
+    sealImg.style.display = 'block';
+    tearLine.style.display = 'none';
+    hintImg.style.display = 'block';
+    calMsg.style.display = 'none';
+    btn.textContent = '⏰ 27년 00시 미리 체험하기 (시안용)';
+  }
+}
+
+function updateCountdown() {
+  const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('dNum').textContent = String(d).padStart(2, '0');
+  document.getElementById('hNum').textContent = String(h).padStart(2, '0');
+  document.getElementById('mNum').textContent = String(m).padStart(2, '0');
+  document.getElementById('sNum').textContent = String(s).padStart(2, '0');
+  if (diff === 0) syncStep1State();
+}
+updateCountdown();
+syncStep1State();
+setInterval(updateCountdown, 1000);
+
+document.getElementById('demoUnlockBtn').addEventListener('click', () => {
+  demoUnlocked = !demoUnlocked;
+  calTorn = false;
+  calTop.classList.remove('torn', 'dragging');
+  calTop.style.transform = '';
+  syncStep1State();
+});
+
+function goStep(id) {
+  document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Step 1: Drag or Tap Tear-off Calendar (2026 -> 2027)
+const calTop = document.getElementById('calTop');
+let calStartY = 0, calDragging = false, calTorn = false;
+
+function tearCalendar() {
+  if (calTorn) return;
+  calTorn = true;
+  calTop.classList.remove('dragging');
+  calTop.classList.add('torn');
+  document.getElementById('calMsg').textContent = '2027년 새해가 열렸어요! 봉투로 이동 중... ✨';
+  const r = document.getElementById('calWrap').getBoundingClientRect();
+  burstParticles(r.left + r.width / 2, r.top + r.height / 2, ['🗓️','✨','🎉','2027']);
+  setTimeout(() => goStep('step2'), 1100);
+}
+
+calTop.addEventListener('pointerdown', (e) => {
+  if (calTorn) return;
+  if (!is2027Ready()) {
+    showToast('아직 2027년이 아니에요! 00시까지 조금만 기다려요 ⏳');
+    return;
+  }
+  calDragging = true;
+  calStartY = e.clientY;
+  calTop.classList.add('dragging');
+  calTop.setPointerCapture(e.pointerId);
+});
+calTop.addEventListener('pointermove', (e) => {
+  if (!calDragging || calTorn) return;
+  const dy = e.clientY - calStartY;
+  if (dy > 0) {
+    calTop.style.transform = `translateY(${dy * 0.85}px) rotate(${dy * 0.06}deg)`;
+    if (dy > 48) tearCalendar();
+  }
+});
+calTop.addEventListener('pointerup', (e) => {
+  if (!calDragging || calTorn) return;
+  calDragging = false;
+  calTop.classList.remove('dragging');
+  const dy = e.clientY - calStartY;
+  if (Math.abs(dy) < 10) {
+    tearCalendar();
+  } else {
+    calTop.style.transform = '';
+  }
+});
+
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('friendName').value = btn.dataset.name;
+    document.getElementById('nameErr').classList.remove('show');
+  });
+});
+
+function startOpeningWith(name, data) {
+  currentUser = { name, ...data };
+  document.getElementById('letterTo').textContent = name;
+  document.getElementById('letterBody').textContent = data.body;
+
+  document.getElementById('fortuneReveal').classList.remove('show');
+  document.getElementById('tarotHint').textContent = '좌우로 쓱쓱 돌려서 눈이 가는 1장을 뽑아보세요';
+  buildTarotDeck();
+
+  const wrap = document.getElementById('envWrap');
+  wrap.classList.remove('unsealed', 'opened', 'rise');
+  goStep('stepOpening');
+
+  setTimeout(() => wrap.classList.add('unsealed'), 450);
+  setTimeout(() => wrap.classList.add('opened'), 950);
+  setTimeout(() => wrap.classList.add('rise'), 1450);
+  setTimeout(() => {
+    goStep('step3');
+    showFoldedState(true);
+  }, 2400);
+}
+
+function showFoldedState(folded) {
+  const lace = document.getElementById('foldedLaceCard');
+  const unfolded = document.getElementById('unfoldedWrap');
+  const hint = document.getElementById('step3Hint');
+  const refold = document.getElementById('refoldBtn');
+  if (folded) {
+    lace.style.display = 'block';
+    unfolded.classList.remove('show');
+    hint.textContent = '👆 편지를 눌러 펼쳐보세요!';
+    refold.style.display = 'none';
+  } else {
+    lace.style.display = 'none';
+    unfolded.classList.add('show');
+    hint.textContent = '👆 편지를 드래그해 보거나 우표 칸을 눌러보세요!';
+    refold.style.display = 'inline-block';
+  }
+}
+
+// Auto Envelope Opening Sequence + Smart Name Matching
+const friendInput = document.getElementById('friendName');
+friendInput.addEventListener('input', () => {
+  friendInput.classList.toggle('has-value', friendInput.value.trim().length > 0);
+});
+friendInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('openEnvBtn').click();
+});
+
+function resolveFriendLetter(rawName) {
+  if (LETTERS[rawName]) return { name: rawName, data: LETTERS[rawName] };
+  const keys = Object.keys(LETTERS);
+  const partial = keys.filter(k => k.length >= 2 && (k.endsWith(rawName) || k.includes(rawName)));
+  if (partial.length === 1) {
+    return { name: partial[0], data: LETTERS[partial[0]] };
+  }
+  return {
+    name: rawName,
+    data: {
+      body: rawName + '아, 2027년 새해가 밝았어!\n다가오는 새해엔 원하는 일 다 이루고\n건강하고 행복한 날만 가득하길 바라!',
+      kw: '✨ 만사형통 & 행운',
+      desc: '마음먹은 대로 척척 풀리고 웃을 일이 끊이지 않는 2027년이 될 거예요!'
+    }
+  };
+}
+
+document.getElementById('openEnvBtn').addEventListener('click', () => {
+  const raw = friendInput.value.trim();
+  if (!raw) {
+    showToast('이름을 먼저 입력해 주세요!');
+    friendInput.focus();
+    return;
+  }
+  const matched = resolveFriendLetter(raw);
+  startOpeningWith(matched.name, matched.data);
+});
+
+// 3D Tilt drag
+const tiltStage = document.getElementById('tiltStage');
+const tiltCard = document.getElementById('tiltCard');
+let tilting = false, startX = 0, startY = 0;
+
+tiltStage.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('#stampBtn') || e.target.closest('#polaroidBtn')) return;
+  tilting = true;
+  startX = e.clientX;
+  startY = e.clientY;
+  tiltCard.classList.add('dragging');
+});
+window.addEventListener('pointermove', (e) => {
+  if (!tilting) return;
+  const ry = Math.max(-18, Math.min(18, (e.clientX - startX) * 0.14));
+  const rx = Math.max(-14, Math.min(14, -(e.clientY - startY) * 0.14));
+  tiltCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+});
+window.addEventListener('pointerup', () => {
+  if (!tilting) return;
+  tilting = false;
+  tiltCard.classList.remove('dragging');
+  tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+});
+
+document.getElementById('foldedLaceCard').addEventListener('click', (e) => {
+  showFoldedState(false);
+  const r = e.currentTarget.getBoundingClientRect();
+  burstParticles(r.left + r.width / 2, r.top + r.height / 2, ['💌','✨','❤️']);
+});
+document.getElementById('refoldBtn').addEventListener('click', () => {
+  showFoldedState(true);
+});
+
+document.getElementById('stampBtn').addEventListener('click', (e) => {
+  e.currentTarget.classList.toggle('stamped');
+  const r = e.currentTarget.getBoundingClientRect();
+  burstParticles(r.left + r.width / 2, r.top + r.height / 2, ['💌','❤️','✨']);
+});
+
+// Fan-spread 7 Real Tarot Cards (Shuffled)
+let tarotPicked = false;
+const BACK_SVG = `<svg width="48" height="84" viewBox="0 0 48 84" fill="none">
+  <circle cx="24" cy="42" r="16" stroke="#D9B675" stroke-width="1"/>
+  <circle cx="24" cy="42" r="10" stroke="#D9B675" stroke-width="0.8" stroke-dasharray="2 2"/>
+  <path d="M24 14 L26 24 L36 26 L26 28 L24 38 L22 28 L12 26 L22 24 Z" fill="#D9B675" opacity="0.85"/>
+  <path d="M24 46 L26 56 L36 58 L26 60 L24 70 L22 60 L12 58 L22 56 Z" fill="#D9B675" opacity="0.85"/>
+</svg>`;
+
+const TAROT_DECK = [
+  {
+    num: 'XIX', name: 'THE SUN', kw: '☀️ 태양 · 찬란한 전성기',
+    svg: `<circle cx="21" cy="24" r="8" stroke="#6B141D" stroke-width="1.6"/><path d="M21 8 V12 M21 36 V40 M5 24 H9 M33 24 H37 M10 13 L13 16 M29 32 L32 35 M32 13 L29 16 M13 32 L10 35" stroke="#6B141D" stroke-width="1.5" stroke-linecap="round"/>`,
+    overall: '숨어 있던 빛이 한꺼번에 터져 나오는 최고의 해! 어디를 가도 주인공이 돼요.',
+    work: '준비해 온 일이 시원하게 인정받고 보너스·성과운이 따릅니다.',
+    love: '웃음이 끊이지 않는 밝은 인연! 주변에 좋은 사람들이 몰려들어요.',
+    tip: '행운 아이템: 골드 액세서리 & 밝은 오전 산책'
+  },
+  {
+    num: 'XVII', name: 'THE STAR', kw: '🌟 별 · 바라던 소원 성취',
+    svg: `<path d="M21 8 L24 19 L35 22 L24 25 L21 36 L18 25 L7 22 L18 19 Z" stroke="#6B141D" stroke-width="1.5" fill="rgba(107,20,29,0.12)"/><circle cx="10" cy="12" r="1.5" fill="#6B141D"/><circle cx="32" cy="34" r="1.5" fill="#6B141D"/>`,
+    overall: '마음속에 오래 품었던 꿈이 현실로 내려오는 맑고 희망찬 한 해예요.',
+    work: '새로운 기회나 스카우트 제안처럼 반가운 소식이 찾아옵니다.',
+    love: '마음이 통하는 다정한 사람과 잔잔하고 깊은 행복을 나눠요.',
+    tip: '행운 아이템: 밤하늘 보기 & 다이어리에 소원 적기'
+  },
+  {
+    num: 'X', name: 'WHEEL OF FORTUNE', kw: '🎡 운명의 수레바퀴 · 기분 좋은 반전',
+    svg: `<circle cx="21" cy="24" r="13" stroke="#6B141D" stroke-width="1.5"/><circle cx="21" cy="24" r="4" stroke="#6B141D" stroke-width="1.3"/><path d="M21 11 V37 M8 24 H34 M12 15 L30 33 M30 15 L12 33" stroke="#6B141D" stroke-width="1"/>`,
+    overall: '우연한 계기가 인생의 큰 행운으로 이어지는 극적인 전환점의 해!',
+    work: '예상 못 한 횡재수나 좋은 타이밍이 딱딱 맞아떨어져 술술 풀려요.',
+    love: '뜻밖의 자리에서 설레는 만남이나 반가운 연락이 찾아옵니다.',
+    tip: '행운 아이템: 새로운 길로 가보기 & 망설이지 않기'
+  },
+  {
+    num: 'XXI', name: 'THE WORLD', kw: '🌍 세계 · 완벽한 결실과 여행운',
+    svg: `<ellipse cx="21" cy="24" rx="11" ry="15" stroke="#6B141D" stroke-width="1.5"/><circle cx="21" cy="24" r="5" stroke="#6B141D" stroke-width="1.2" stroke-dasharray="2 2"/>`,
+    overall: '해온 노력들이 마침내 하나의 완성된 그림으로 맺어지는 풍요로운 해!',
+    work: '목표 달성, 합격, 프로젝트 성공 등 기쁜 마무리가 기다려요.',
+    love: '나를 온전히 아껴주는 든든한 내 편들과 함께하는 한 해.',
+    tip: '행운 아이템: 해외여행 계획하기 & 스스로에게 선물 주기'
+  },
+  {
+    num: 'VI', name: 'THE LOVERS', kw: '💌 연인 · 설레는 인연과 조화',
+    svg: `<path d="M21 35 C21 35 10 27 10 19 C10 15 13 12 17 12 C19 12 20.5 13.5 21 15 C21.5 13.5 23 12 25 12 C29 12 32 15 32 19 C32 27 21 35 21 35 Z" stroke="#6B141D" stroke-width="1.5" fill="rgba(107,20,29,0.12)"/>`,
+    overall: '사람과의 관계에서 가장 큰 기쁨과 행운이 피어나는 따뜻한 해예요.',
+    work: '합이 잘 맞는 파트너·동료를 만나 일이 훨씬 수월하고 재밌어져요.',
+    love: '마음을 설레게 하는 인연, 혹은 소중한 사람과 한층 더 가까워지는 시기!',
+    tip: '행운 아이템: 향수 & 먼저 안부 인사 건네기'
+  },
+  {
+    num: 'I', name: 'THE MAGICIAN', kw: '🪄 마법사 · 원하는 대로 이뤄지는 능력',
+    svg: `<path d="M12 28 C12 23 18 23 21 26 C24 29 30 29 30 24 C30 19 24 19 21 22 C18 25 12 25 12 20" stroke="#6B141D" stroke-width="1.5" fill="none"/><path d="M21 9 L22 14 M21 35 L22 40" stroke="#6B141D" stroke-width="1.4"/>`,
+    overall: '내가 가진 재능과 감각이 200% 발휘되어 뭐든 뚝딱 해내는 해!',
+    work: '아이디어가 돈과 성과로 이어지고, 내 몸값이 쑥 올라가는 흐름이에요.',
+    love: '당당하고 매력적인 모습에 저절로 시선이 모이는 한 해!',
+    tip: '행운 아이템: 새 취미 시작하기 & 자신감 있는 말투'
+  },
+  {
+    num: 'III', name: 'THE EMPRESS', kw: '👑 여황제 · 풍요와 여유, 꽃길',
+    svg: `<path d="M9 30 L12 16 L17 22 L21 13 L25 22 L30 16 L33 30 Z" stroke="#6B141D" stroke-width="1.5" fill="rgba(107,20,29,0.1)"/>`,
+    overall: '몸도 마음도 통장도 넉넉하게 채워지는 가장 여유롭고 사랑받는 해!',
+    work: '돈 걱정이 줄고, 내가 좋아하는 일을 즐기면서 결과가 따라와요.',
+    love: '주변의 애정과 선물을 듬뿍 받으며 기분 좋은 날들이 이어집니다.',
+    tip: '행운 아이템: 예쁜 꽃 한 송이 & 맛있는 디저트'
+  }
+];
+
+function buildTarotDeck() {
+  tarotPicked = false;
+  const stage = document.getElementById('tarotStage');
+  stage.style.display = '';
+  document.getElementById('tarotHint').style.display = '';
+  stage.innerHTML = '';
+  const shuffled = [...TAROT_DECK].sort(() => Math.random() - 0.5);
+  const baseAngles = [-39, -26, -13, 0, 13, 26, 39];
+  let wheelOffset = 0, dragStartX = 0, startOffset = 0, isDraggingWheel = false, movedWheel = false;
+
+  const cards = shuffled.map((t, idx) => {
+    const card = document.createElement('div');
+    card.className = 'tarot-card';
+    const back = document.createElement('div');
+    back.className = 'tarot-face-back';
+    back.innerHTML = `<img src="assets/tarot-back.png" alt="타로 카드 뒷면">`;
+    const front = document.createElement('div');
+    front.className = 'tarot-face-front';
+    front.innerHTML = `<div style="font-size:7.5px;font-weight:700;letter-spacing:0.08em;">${t.num}</div><svg width="40" height="48" viewBox="0 0 42 48" fill="none">${t.svg}</svg><div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:8.5px;font-weight:700;line-height:1.1;">${t.name}</div>`;
+    card.appendChild(back);
+    card.appendChild(front);
+    stage.appendChild(card);
+
+    card.addEventListener('click', (e) => {
+      if (tarotPicked || movedWheel) return;
+      tarotPicked = true;
+      currentUser.kw = t.kw;
+      currentUser.desc = t.overall;
+      currentUser.tarot = t;
+      cards.forEach(c => { if (c !== card) c.classList.add('dim'); });
+      card.classList.add('picked');
+      document.getElementById('tarotHint').textContent = t.num + ' · ' + t.name + ' 카드를 뽑았어요 ✨';
+      document.getElementById('pickedTarotMini').innerHTML = `<div style="font-size:6.5px;font-weight:700;letter-spacing:0.06em;">${t.num}</div><svg width="28" height="34" viewBox="0 0 42 48" fill="none">${t.svg}</svg><div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:7px;font-weight:700;line-height:1;">${t.name}</div>`;
+      document.getElementById('pickedTarotSub').textContent = t.num + ' · ' + t.name;
+      document.getElementById('fortuneKw').textContent = t.kw;
+      document.getElementById('fortuneDesc').innerHTML = `
+        <div class="f-row"><b>총운</b>${t.overall}</div>
+        <div class="f-row"><b>일·재물</b>${t.work}</div>
+        <div class="f-row"><b>인연·애정</b>${t.love}</div>
+        <div class="f-row"><b>개운팁</b>${t.tip}</div>
+      `;
+      const r = e.currentTarget.getBoundingClientRect();
+      burstParticles(r.left + r.width / 2, r.top + r.height / 2, ['🔮','✨','🌟','🍀']);
+      setTimeout(() => {
+        stage.style.display = 'none';
+        document.getElementById('tarotHint').style.display = 'none';
+        document.getElementById('fortuneReveal').classList.add('show');
+      }, 420);
+    });
+    return card;
+  });
+
+  function layoutWheel() {
+    cards.forEach((card, idx) => {
+      if (tarotPicked) return;
+      const rel = idx - 3 + wheelOffset / 24;
+      const tx = rel * 44;
+      const rot = rel * 7;
+      const ty = Math.min(20, Math.abs(rel) * 5);
+      const sc = Math.max(0.84, 1.0 - Math.abs(rel) * 0.05);
+      card.style.zIndex = Math.round(30 - Math.abs(rel) * 3);
+      card.style.transform = `translateX(${tx}px) translateY(${ty}px) rotate(${rot}deg) scale(${sc})`;
+    });
+  }
+
+  setTimeout(() => {
+    cards.forEach(c => c.classList.add('spread'));
+    layoutWheel();
+  }, 80);
+
+  stage.onpointerdown = (e) => {
+    if (tarotPicked) return;
+    isDraggingWheel = true;
+    movedWheel = false;
+    dragStartX = e.clientX;
+    startOffset = wheelOffset;
+    stage.classList.add('dragging');
+  };
+  stage.onpointermove = (e) => {
+    if (!isDraggingWheel || tarotPicked) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 6) movedWheel = true;
+    wheelOffset = Math.max(-72, Math.min(72, startOffset + dx * 0.65));
+    layoutWheel();
+  };
+  stage.onpointerup = () => {
+    isDraggingWheel = false;
+    stage.classList.remove('dragging');
+    setTimeout(() => { movedWheel = false; }, 50);
+  };
+  stage.onpointercancel = () => {
+    isDraggingWheel = false;
+    stage.classList.remove('dragging');
+  };
+}
+
+document.getElementById('toStep4Btn').addEventListener('click', () => {
+  goStep('step4');
+  buildTarotDeck();
+});
+
+document.getElementById('toStep5Btn').addEventListener('click', () => {
+  const fromEl = document.getElementById('omtFromName');
+  if (fromEl && currentUser) fromEl.textContent = currentUser.name || '';
+  goStep('step5');
+});
+document.getElementById('omtHitBtn').addEventListener('click', () => {
+  document.getElementById('replyFormBtn').click();
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  calTorn = false;
+  calDragging = false;
+  calTop.classList.remove('torn', 'dragging');
+  calTop.style.transform = '';
+  syncStep1State();
+  document.getElementById('nameErr').classList.remove('show');
+  document.getElementById('friendName').value = '';
+  goStep('step1');
+});
+
+function renderLetterCanvas(storyMode) {
+  const img = document.getElementById(storyMode ? 'preloadTallLetter' : 'letterBgImg');
+  const c = document.createElement('canvas');
+  const w = (img && img.naturalWidth) ? img.naturalWidth : 780;
+  const h = (img && img.naturalHeight) ? img.naturalHeight : (storyMode ? 1488 : 1012);
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.drawImage(img, 0, 0, w, h);
+  } else {
+    ctx.fillStyle = '#6B141D';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#F7EFE6';
+    ctx.fillRect(28, 28, w - 56, h - 56);
+  }
+
+  ctx.fillStyle = '#6B3234';
+  ctx.font = `400 ${Math.round(w * 0.028)}px Pretendard, sans-serif`;
+  ctx.fillText(currentUser.name || '친구', w * 0.160, h * (storyMode ? 0.156 : 0.220));
+
+  ctx.fillStyle = '#4A2728';
+  const startY = h * (storyMode ? 0.295 : 0.375);
+  const maxY = h * (storyMode ? 0.87 : 0.88);
+  const maxW = w * 0.81;
+  let bodySize = Math.round(w * 0.032);
+  let wrapped = [];
+  const rawParas = (currentUser.body || '').split('\n');
+
+  while (bodySize >= 18) {
+    ctx.font = `400 ${bodySize}px Pretendard, sans-serif`;
+    const lineH = bodySize * 1.62;
+    wrapped = [];
+    for (const para of rawParas) {
+      if (!para) { wrapped.push(''); continue; }
+      let cur = '';
+      for (const ch of para) {
+        const test = cur + ch;
+        if (ctx.measureText(test).width > maxW) {
+          wrapped.push(cur);
+          cur = ch;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) wrapped.push(cur);
+    }
+    if (startY + wrapped.length * lineH <= maxY) break;
+    bodySize -= 2;
+  }
+
+  ctx.font = `400 ${bodySize}px Pretendard, sans-serif`;
+  const finalLineH = bodySize * 1.62;
+  let y = startY;
+  wrapped.forEach(line => {
+    if (line) ctx.fillText(line, w * 0.095, y);
+    y += finalLineH;
+  });
+
+  return c.toDataURL('image/png');
+}
+
+function prepareLetterPngs() {}
+
+function triggerDownload(dataUrl, filename) {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+document.getElementById('saveLetterPngBtn').addEventListener('click', () => {
+  try {
+    const url = renderLetterCanvas(false);
+    document.getElementById('pngImg').src = url;
+    const dl = document.getElementById('pngDownloadLink');
+    dl.href = url;
+    dl.download = '2027-letter.png';
+    document.getElementById('pngModal').classList.add('open');
+    triggerDownload(url, '2027-letter.png');
+  } catch (e) {
+    showToast('저장 오류: ' + e.message);
+  }
+});
+
+document.getElementById('instaGuideBtn').addEventListener('click', () => {
+  try {
+    const url = renderLetterCanvas(true);
+    document.getElementById('pngImg').src = url;
+    const dl = document.getElementById('pngDownloadLink');
+    dl.href = url;
+    dl.download = '2027-letter-story.png';
+    document.getElementById('pngModal').classList.add('open');
+    triggerDownload(url, '2027-letter-story.png');
+  } catch (e) {
+    showToast('공유 오류: ' + e.message);
+  }
+});
+function renderTarotPng() {
+  const t = currentUser.tarot;
+  const c = document.createElement('canvas');
+  c.width = 780;
+  c.height = 1040;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#6B141D';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#F7EFE6';
+  ctx.fillRect(28, 28, c.width - 56, c.height - 56);
+
+  ctx.strokeStyle = 'rgba(107, 20, 29, 0.35)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(46, 46, c.width - 92, c.height - 92);
+
+  ctx.fillStyle = '#9D6D6D';
+  ctx.font = '600 24px Pretendard, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('2027 TAROT READING', c.width / 2, 118);
+
+  ctx.fillStyle = '#6B141D';
+  ctx.font = 'bold 42px Pretendard, sans-serif';
+  ctx.fillText((t ? t.num + ' · ' + t.name : '2027 FORTUNE'), c.width / 2, 185);
+
+  ctx.font = 'bold 30px Pretendard, sans-serif';
+  ctx.fillText(t ? t.kw : (currentUser.kw || ''), c.width / 2, 240);
+
+  ctx.textAlign = 'left';
+  const rows = t ? [
+    ['총운', t.overall],
+    ['일·재물', t.work],
+    ['인연·애정', t.love],
+    ['개운팁', t.tip]
+  ] : [['총운', currentUser.desc || '']];
+
+  let y = 320;
+  rows.forEach(([label, text]) => {
+    ctx.fillStyle = '#6B141D';
+    ctx.font = 'bold 26px Pretendard, sans-serif';
+    ctx.fillText(label, 84, y);
+    y += 40;
+    ctx.fillStyle = '#3A1D1E';
+    ctx.font = '400 24px Pretendard, sans-serif';
+    const chars = text.split('');
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const test = line + chars[i];
+      if (ctx.measureText(test).width > 610) {
+        ctx.fillText(line, 84, y);
+        line = chars[i];
+        y += 38;
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, 84, y);
+      y += 38;
+    }
+    y += 30;
+  });
+
+  ctx.fillStyle = '#8C7A72';
+  ctx.font = '500 22px Pretendard, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('For. ' + (currentUser.name || '친구') + ' · From. 도영', c.width / 2, 955);
+  return c.toDataURL('image/png');
+}
+
+document.getElementById('savePngBtn').addEventListener('click', () => {
+  if (!currentUser.tarot) {
+    showToast('먼저 타로 카드를 1장 뽑아주세요! 🔮');
+    return;
+  }
+  try {
+    const url = renderTarotPng();
+    document.getElementById('pngImg').src = url;
+    const dl = document.getElementById('pngDownloadLink');
+    dl.href = url;
+    dl.download = '2027-tarot.png';
+    document.getElementById('pngModal').classList.add('open');
+    triggerDownload(url, '2027-tarot.png');
+  } catch (e) {
+    showToast('저장 오류: ' + e.message);
+  }
+});
+
+document.getElementById('closeModalBtn').addEventListener('click', () => {
+  document.getElementById('pngModal').classList.remove('open');
+});
+
+const GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSewr9cZCBzr3fzgUmPLQnGdpoUrPAYo95oD89lLhFEKvhIJHQ/formResponse';
+
+function openInlineReply() {
+  document.getElementById('omtCompose').classList.add('show');
+  document.getElementById('replyMsg').focus();
+}
+
+document.getElementById('omtHitBtn').addEventListener('click', openInlineReply);
+document.getElementById('replyFormBtn').addEventListener('click', openInlineReply);
+
+document.getElementById('replySubmitBtn').addEventListener('click', async () => {
+  const msg = document.getElementById('replyMsg').value.trim();
+  const wish = document.getElementById('replyWish').value.trim();
+  if (!msg) {
+    showToast('도영이에게 보낼 한마디를 적어주세요!');
+    document.getElementById('replyMsg').focus();
+    return;
+  }
+  const btn = document.getElementById('replySubmitBtn');
+  btn.disabled = true;
+  btn.textContent = '보내는 중...';
+
+  const body = new URLSearchParams();
+  body.append('entry.1240509173', currentUser.name || '친구');
+  body.append('entry.12878612', msg);
+  if (wish) body.append('entry.1155988285', wish);
+
+  try {
+    await fetch(GOOGLE_FORM_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    });
+    document.getElementById('omtCompose').classList.remove('show');
+    document.getElementById('omtDoneBox').classList.add('show');
+    showToast('구글폼으로 답장이 전달되었어요 💌');
+  } catch (err) {
+    document.getElementById('omtCompose').classList.remove('show');
+    document.getElementById('omtDoneBox').classList.add('show');
+    showToast('시안 모드예요! 실제 웹 링크에선 구글폼에 바로 저장돼요 💌');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '도영에게 답장 보내기 💌';
+  }
+});
+
+document.getElementById('shareBtn').addEventListener('click', () => {
+  const box = document.getElementById('shareUrlBox');
+  box.textContent = location.href.startsWith('http') ? location.href : '완성 후 웹 호스팅에 올리면 공유 링크가 들어갑니다!';
+  box.style.display = 'block';
+});
+
+</script>
+</body>
+</html>
