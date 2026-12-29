@@ -1242,6 +1242,16 @@ body {
 .dock-btn.active { background: #FFFFFF; color: #111214; }
 .dock-btn.accent { background: var(--theme); color: #FFFFFF; }
 .dock-btn:active { transform: scale(.96); }
+.dock-hint {
+  margin-top: 6px;
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  opacity: 0.82;
+  text-align: center;
+  word-break: keep-all;
+}
 
 .particle {
   position: fixed;
@@ -1299,6 +1309,7 @@ body {
 .modal.open { display: flex; }
 .modal img { max-width: 100%; max-height: 62vh; width: auto; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
 .modal p { font-size: 12.5px; color: rgba(255,255,255,0.85); margin: 16px 0 14px; text-align: center; }
+.modal p.modal-charm-hint { font-size: 11.5px; line-height: 1.45; color: rgba(255,255,255,0.72); margin: -6px 0 14px; max-width: 300px; word-break: keep-all; }
 .toast {
   position: fixed;
   bottom: calc(28px + env(safe-area-inset-bottom));
@@ -1519,6 +1530,7 @@ html, body {
       <button class="dock-btn" id="instaGuideBtn" type="button">인스타 공유</button>
       <button class="dock-btn accent" id="toStep4Btn" type="button">27년도 운세도 함께 보기 →</button>
     </div>
+    <div class="dock-hint" id="charmDockHint">PNG 저장 · 인스타 공유 시 랜덤 새해 문구 스티커가 함께 담겨요</div>
   </section>
 
   <!-- 4. 2027 타로 운세 -->
@@ -1579,6 +1591,7 @@ html, body {
 <div class="modal" id="pngModal">
   <img id="pngImg" alt="저장용 연하장 카드">
   <p>아래 버튼을 누르거나 이미지를 꾹 눌러 저장·공유하세요!</p>
+  <p class="modal-charm-hint" id="pngModalCharmHint" style="display:none;">저장한 이미지랑 인스타 공유 이미지에 같은 랜덤 문구가 담겨요!</p>
   <div style="display:flex;gap:8px;justify-content:center;">
     <a class="dock-btn accent" id="pngDownloadLink" href="#" download="2027-letter.png" style="text-decoration:none;display:inline-flex;align-items:center;">📥 저장 / 공유</a>
     <button class="dock-btn active" id="closeModalBtn" type="button">닫기</button>
@@ -1802,6 +1815,8 @@ const LETTERS = {
 };
 
 let currentUser = { name: '', body: '', kw: '', desc: '' };
+// 편지 한 통을 보는 동안 고정되는 랜덤 새해 문구 스티커(문구·꾸밈·각도). 새 편지를 열거나 '처음으로' 때 null로 초기화
+let currentCharmSpec = null;
 
 function burstParticles(x, y, emojis = ['✨','❤️','🎉','💌']) {
   for (let i = 0; i < 12; i++) {
@@ -2136,6 +2151,7 @@ document.querySelectorAll('.chip').forEach(btn => {
 
 function startOpeningWith(name, data) {
   currentUser = { name, ...data };
+  currentCharmSpec = null;
   document.getElementById('letterTo').textContent = name;
   document.getElementById('letterBody').textContent = data.body;
 
@@ -2632,10 +2648,11 @@ document.getElementById('restartBtn').addEventListener('click', () => {
   stampBtn.classList.remove('stamped');
   tiltCard.style.transform = '';
   currentUser = { name: '', body: '', kw: '', desc: '' };
+  currentCharmSpec = null;
   goStep('step1');
 });
 
-// ===== 인스타 스토리 PNG 글 밑 여백: 랜덤 픽셀 부적 20종 (Galmuri11) =====
+// ===== 편지 PNG 저장·인스타 스토리 공유 공통: 랜덤 새해 문구 스티커 20종 (Galmuri11) =====
 const CHARM_PHRASES = [
   '우리 하루하루 내일을 기대하며 삽시다 .◜◡◝',
   '올해는 성공할 수밖에 없어요 ^-^',
@@ -2667,9 +2684,17 @@ const CHARM_DECORS = [
   '· - · ♪ ♡ ♪ · - ·'
 ];
 const CHARM_SIDE_SYMBOLS = ['+', '=', '*'];
-// Galmuri11.ttf 실제 cmap 검사 결과: 부적에 쓰는 글자 중 이 목록만 글리프가 있고, 나머지는 대체 기호로 치환해 □ 깨짐 방지
+// Galmuri11.ttf 실제 cmap 검사 결과: 스티커에 쓰는 글자 중 이 목록만 글리프가 있고, 나머지는 대체 기호로 치환해 □ 깨짐 방지
 const GALMURI_CMAP_OK = new Set(Array.from('*+-./027:<=>^v¨·˚═╔╗◜◝◠◡★☆♡♪♫가간거걱게고공괜기길낌나날내넘년노눈는다대던도독돌되두둑둔드든들떨람랑려력례로료루뤄르리릴마막만많맛맞며미밍바밖받버별보복분쁜사삽선성세수순슬시신실씩아안약어없에연예오온올와완왔요우운웃유으은을음의이인일있자작잔장잦적정져좋주지질쪽차체치친크큰큼타택통편평풀하한할함해행확히'));
 const CHARM_GLYPH_FALLBACK = { '⋆': '*', '✦': '★', '✧': '☆', '✿': '♡', '❀': '♡' };
+const CHARM_BASE_W = 480, CHARM_BASE_H = 236;
+// 편지지 하단선 y: 스토리(996×1923) 1812 / PNG(996×1308) 1209 — letter-paper*.png 픽셀에서 확인한 값
+const CHARM_STORY_BOTTOM_LINE = 1812;
+const CHARM_PNG_BOTTOM_LINE = 1209;
+// PNG 저장용: 하단선 위 최소 124px(스티커 자리 110 + 가장자리 10×2)를 남기고 본문이 끝나도록 본문 최대 y를 제한
+const CHARM_PNG_TEXT_MAX_Y = 1085;
+const CHARM_PNG_MIN_EDGE_GAP = 10, CHARM_PNG_MAX_EDGE_GAP = 28, CHARM_PNG_TARGET_ZONE_H = 110;
+const CHARM_PNG_REF_H = 1308;
 
 function sanitizeCharmText(text) {
   let out = '';
@@ -2682,6 +2707,42 @@ function sanitizeCharmText(text) {
 
 function pickRandomItem(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// 편지 한 통을 보는 동안 쓸 랜덤 스티커(문구·상하 데코·좌우 기호·기울기)를 한 번만 뽑는다.
+// PNG 저장과 인스타 공유가 같은 spec을 그대로 쓰므로 문구·꾸밈·각도가 항상 같다.
+function createCharmSpec() {
+  const RX = CHARM_BASE_W / 2, RY = CHARM_BASE_H / 2;
+  const sides = [];
+  [-1, 1].forEach(side => {
+    const count = 1 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < count; i++) {
+      sides.push({
+        side,
+        ch: pickRandomItem(CHARM_SIDE_SYMBOLS),
+        x: side * (RX + 20 + Math.random() * 62),
+        y: (Math.random() * 2 - 1) * RY * 0.62,
+        size: 22 + Math.round(Math.random() * 12)
+      });
+    }
+  });
+  return {
+    phrase: pickRandomItem(CHARM_PHRASES),
+    decoTop: pickRandomItem(CHARM_DECORS),
+    decoBottom: pickRandomItem(CHARM_DECORS),
+    sides,
+    angle: (Math.random() * 6 - 3) * Math.PI / 180 // -3°~3°
+  };
+}
+
+function ensureCharmSpec() {
+  if (!currentCharmSpec) currentCharmSpec = createCharmSpec();
+  return currentCharmSpec;
+}
+
+function charmSpecKey(spec) {
+  return [spec.phrase, spec.decoTop, spec.decoBottom, spec.angle.toFixed(6),
+    spec.sides.map(s => `${s.ch}${s.x.toFixed(2)},${s.y.toFixed(2)},${s.size}`).join('/')].join('|');
 }
 
 // 공백(어절) 단위 줄바꿈 — 한 어절이 한 줄보다 아주 길 때만 글자 단위로 분할
@@ -2714,44 +2775,41 @@ function wrapCanvasText(ctx, para, maxW) {
   return lines.length ? lines : [''];
 }
 
-// 스토리 PNG(996×1923)의 본문 마지막 줄(endY) 아래 ~ 하단선(1812) 위 여백에
-// 타원형 얇은 테두리 스티커 배지 부적을 랜덤으로 그린다. 본문/하단선과 절대 안 겹치게 자동 축소.
-function drawCharmSticker(ctx, w, h, endY) {
-  const BASE_W = 480, BASE_H = 236, RX = BASE_W / 2, RY = BASE_H / 2;
-  const BOTTOM_LINE_Y = 1812, EDGE_GAP = 28;
+// 본문 마지막 줄(endY) 아래 ~ 하단선 위 여백에 타원형 얇은 테두리 스티커를 그린다.
+// 문구·꾸밈·각도는 편지 세션에서 한 번 뽑아 둔 currentCharmSpec을 그대로 쓰고,
+// 크기·위치는 PNG(996×1308)와 스토리(996×1923) 각각의 여백에 맞춰 자동 축소해 본문/하단선과 겹치지 않게 한다.
+function drawCharmSticker(ctx, w, h, endY, opts) {
+  const o = opts || {};
+  const mode = o.mode || 'story';
+  const BOTTOM_LINE_Y = o.bottomLineY !== undefined ? o.bottomLineY : CHARM_STORY_BOTTOM_LINE;
+  const minEdge = o.minEdgeGap !== undefined ? o.minEdgeGap : 28;
+  const maxEdge = o.maxEdgeGap !== undefined ? o.maxEdgeGap : 28;
+  const targetZoneH = o.targetZoneH !== undefined ? o.targetZoneH : 0;
+  const MIN_ZONE_H = o.minZoneH !== undefined ? o.minZoneH : 56;
+  const BASE_W = CHARM_BASE_W, BASE_H = CHARM_BASE_H, RX = BASE_W / 2, RY = BASE_H / 2;
+
+  // 여백이 좁으면 가장자리 간격을 줄여 스티커 자리를 확보 (minEdge~maxEdge)
+  const rawGap = BOTTOM_LINE_Y - endY;
+  const EDGE_GAP = Math.max(minEdge, Math.min(maxEdge, (rawGap - targetZoneH) / 2));
   const zoneTop = endY + EDGE_GAP;
   const zoneBottom = BOTTOM_LINE_Y - EDGE_GAP;
   const zoneH = zoneBottom - zoneTop;
   const zoneW = w * 0.81;
-  if (zoneH < 56) {
-    window.__lastCharm = { drawn: false, endY, zoneTop, zoneBottom, zoneH };
+  if (zoneH < MIN_ZONE_H) {
+    window.__lastCharm = { drawn: false, mode, endY, bottomLineY: BOTTOM_LINE_Y, edgeGap: +EDGE_GAP.toFixed(2), zoneTop, zoneBottom, zoneH };
     return window.__lastCharm;
   }
   const scale = Math.min(1, (zoneH - 2) / BASE_H, zoneW / BASE_W);
   const cx = w * 0.5;
   const cy = zoneTop + zoneH / 2;
-  const angle = (Math.random() * 6 - 3) * Math.PI / 180; // -3°~3°
 
-  const phrase = pickRandomItem(CHARM_PHRASES);
-  const decoTop = pickRandomItem(CHARM_DECORS);
-  const decoBottom = pickRandomItem(CHARM_DECORS);
-  const sides = [];
-  [-1, 1].forEach(side => {
-    const count = 1 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < count; i++) {
-      sides.push({
-        side,
-        ch: pickRandomItem(CHARM_SIDE_SYMBOLS),
-        x: side * (RX + 20 + Math.random() * 62),
-        y: (Math.random() * 2 - 1) * RY * 0.62,
-        size: 22 + Math.round(Math.random() * 12)
-      });
-    }
-  });
+  const spec = ensureCharmSpec();
+  const angle = spec.angle;
+  const sides = spec.sides;
 
-  const topText = sanitizeCharmText(decoTop);
-  const bottomText = sanitizeCharmText(decoBottom);
-  const phraseText = sanitizeCharmText(phrase);
+  const topText = sanitizeCharmText(spec.decoTop);
+  const bottomText = sanitizeCharmText(spec.decoBottom);
+  const phraseText = sanitizeCharmText(spec.phrase);
 
   // 문구 줄바꿈/글자 크기: 기본 32px, 2줄로 균형 있게 들어가도록 자동 축소 (최대 3줄 보장)
   let phraseSize = 32;
@@ -2818,9 +2876,11 @@ function drawCharmSticker(ctx, w, h, endY) {
   const halfH = Math.sqrt((RX * Math.sin(angle)) ** 2 + (RY * Math.cos(angle)) ** 2) * scale;
   const halfW = Math.sqrt((RX * Math.cos(angle)) ** 2 + (RY * Math.sin(angle)) ** 2) * scale;
   window.__lastCharm = {
-    drawn: true, phrase: phraseText, decoTop: topText, decoBottom: bottomText,
+    drawn: true, mode, phrase: phraseText, decoTop: topText, decoBottom: bottomText,
     sideSymbols: sides.map(s => sanitizeCharmText(s.ch)),
-    endY: +endY.toFixed(1), zoneTop: +zoneTop.toFixed(1), zoneBottom: +zoneBottom.toFixed(1), zoneH: +zoneH.toFixed(1),
+    specKey: charmSpecKey(spec),
+    endY: +endY.toFixed(1), bottomLineY: BOTTOM_LINE_Y, edgeGap: +EDGE_GAP.toFixed(2),
+    zoneTop: +zoneTop.toFixed(1), zoneBottom: +zoneBottom.toFixed(1), zoneH: +zoneH.toFixed(1),
     scale: +scale.toFixed(3), cx, cy, halfW: +halfW.toFixed(1), halfH: +halfH.toFixed(1),
     top: +(cy - halfH).toFixed(1), bottom: +(cy + halfH).toFixed(1),
     phraseSize, lineH, lines: phraseLines, angleDeg: +(angle * 180 / Math.PI).toFixed(2),
@@ -2830,16 +2890,15 @@ function drawCharmSticker(ctx, w, h, endY) {
 }
 
 async function renderLetterCanvas(storyMode) {
-  if (storyMode) {
-    try {
-      await document.fonts.load('400 32px Galmuri11', CHARM_PHRASES.join(' ') + CHARM_DECORS.join(' ') + '+ = *');
-      await document.fonts.ready;
-    } catch (e) {}
-  }
-  const img = document.getElementById(storyMode ? 'preloadTallLetter' : 'letterBgImg');
+  const isStory = storyMode === true;
+  try {
+    await document.fonts.load('400 32px Galmuri11', CHARM_PHRASES.join(' ') + CHARM_DECORS.join(' ') + '+ = *');
+    await document.fonts.ready;
+  } catch (e) {}
+  const img = document.getElementById(isStory ? 'preloadTallLetter' : 'letterBgImg');
   const c = document.createElement('canvas');
   const w = (img && img.naturalWidth) ? img.naturalWidth : 780;
-  const h = (img && img.naturalHeight) ? img.naturalHeight : (storyMode ? 1488 : 1012);
+  const h = (img && img.naturalHeight) ? img.naturalHeight : (isStory ? 1488 : 1012);
   c.width = w;
   c.height = h;
   const ctx = c.getContext('2d');
@@ -2854,11 +2913,14 @@ async function renderLetterCanvas(storyMode) {
 
   ctx.fillStyle = '#6B3234';
   ctx.font = `400 ${Math.round(w * 0.028)}px Pretendard, sans-serif`;
-  ctx.fillText(currentUser.name || '친구', w * 0.160, h * (storyMode ? 0.156 : 0.220));
+  ctx.fillText(currentUser.name || '친구', w * 0.160, h * (isStory ? 0.156 : 0.220));
 
   ctx.fillStyle = '#4A2728';
-  const startY = h * (storyMode ? 0.295 : 0.375);
-  const maxY = h * (storyMode ? 0.87 : 0.88);
+  const startY = h * (isStory ? 0.295 : 0.375);
+  // PNG 저장은 하단선 위에 랜덤 문구 스티커 자리가 남도록 본문 최대 y를 조금 낮춘다 (스토리는 기존 그대로)
+  const pngBottomLineY = Math.round(h * (CHARM_PNG_BOTTOM_LINE / CHARM_PNG_REF_H));
+  const pngTextMaxY = Math.round(h * (CHARM_PNG_TEXT_MAX_Y / CHARM_PNG_REF_H));
+  const maxY = isStory ? h * 0.87 : Math.min(h * 0.88, pngTextMaxY);
   const maxW = w * 0.81;
   let bodySize = Math.round(w * 0.032);
   let wrapped = [];
@@ -2885,10 +2947,14 @@ async function renderLetterCanvas(storyMode) {
   });
   const endY = startY + wrapped.length * finalLineH;
 
-  let charm = null;
-  if (storyMode) charm = drawCharmSticker(ctx, w, h, endY);
+  const charm = isStory
+    ? drawCharmSticker(ctx, w, h, endY, { mode: 'story', bottomLineY: CHARM_STORY_BOTTOM_LINE })
+    : drawCharmSticker(ctx, w, h, endY, {
+        mode: 'png', bottomLineY: pngBottomLineY,
+        minEdgeGap: CHARM_PNG_MIN_EDGE_GAP, maxEdgeGap: CHARM_PNG_MAX_EDGE_GAP, targetZoneH: CHARM_PNG_TARGET_ZONE_H
+      });
   window.__lastLetterRender = {
-    storyMode, bodySize, lineCount: wrapped.length, startY, endY: +endY.toFixed(1), finalLineH: +finalLineH.toFixed(2), maxY: +maxY.toFixed(1), charm
+    storyMode: isStory, bodySize, lineCount: wrapped.length, startY, endY: +endY.toFixed(1), finalLineH: +finalLineH.toFixed(2), maxY: +maxY.toFixed(1), charm
   };
 
   return c.toDataURL('image/png');
@@ -2912,6 +2978,7 @@ document.getElementById('saveLetterPngBtn').addEventListener('click', async () =
     const dl = document.getElementById('pngDownloadLink');
     dl.href = url;
     dl.download = '2027-letter.png';
+    document.getElementById('pngModalCharmHint').style.display = 'block';
     document.getElementById('pngModal').classList.add('open');
     triggerDownload(url, '2027-letter.png');
   } catch (e) {
@@ -2926,6 +2993,7 @@ document.getElementById('instaGuideBtn').addEventListener('click', async () => {
     const dl = document.getElementById('pngDownloadLink');
     dl.href = url;
     dl.download = '2027-letter-story.png';
+    document.getElementById('pngModalCharmHint').style.display = 'block';
     document.getElementById('pngModal').classList.add('open');
     triggerDownload(url, '2027-letter-story.png');
   } catch (e) {
@@ -3000,6 +3068,7 @@ document.getElementById('savePngBtn').addEventListener('click', () => {
     const dl = document.getElementById('pngDownloadLink');
     dl.href = url;
     dl.download = '2027-tarot.png';
+    document.getElementById('pngModalCharmHint').style.display = 'none';
     document.getElementById('pngModal').classList.add('open');
     triggerDownload(url, '2027-tarot.png');
   } catch (e) {
