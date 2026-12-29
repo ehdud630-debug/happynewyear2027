@@ -708,6 +708,8 @@ body {
   color: #4A2728;
   text-align: left;
   white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
@@ -2153,7 +2155,7 @@ function startOpeningWith(name, data) {
   currentUser = { name, ...data };
   currentCharmSpec = null;
   document.getElementById('letterTo').textContent = name;
-  document.getElementById('letterBody').textContent = data.body;
+  document.getElementById('letterBody').textContent = bindShortWords(data.body);
 
   document.getElementById('fortuneReveal').classList.remove('show');
   document.getElementById('tarotHint').textContent = '좌우로 쓱쓱 돌려서 눈이 가는 1장을 뽑아보세요';
@@ -2252,8 +2254,7 @@ friendInput.addEventListener('keydown', (e) => {
 
 const DEFAULT_LETTERS = [
   {
-    body: `벌써 2027년이네요. 새해 복 많이 받으세요!
-지난 한 해에도 별일이 다 있었을 텐데, 여기까지 잘 건너오신 것만으로도 정말 대단한 거예요. 속상했던 날도 있었겠지만, 무사히 새해를 맞이한 거죠.
+    body: `벌써 2027년이네요. 새해 복 많이 받으세요! 지난 한 해에도 별일이 다 있었을 텐데, 여기까지 잘 건너오신 것만으로도 정말 대단한 거예요. 속상했던 날도 있었겠지만, 무사히 새해를 맞이한 거죠.
 
 2027년에는 괜한 걱정은 덜 찾아오고, 별것 아닌 일로 기분 좋아지는 날이 많았으면 좋겠어요.
 
@@ -2262,8 +2263,7 @@ const DEFAULT_LETTERS = [
     desc: '올 한 해 좋은 운이 아낌없이 쏟아지는 2027년이 될 거예요!'
   },
   {
-    body: `2027년 새해가 밝았어요! 복 많이 받으세요!
-바쁘게 사느라 겉으론 괜찮은 척하면서 속으로 애쓰셨을 시간이 많았을 것 같아요. 올해는 그 무거운 마음 조금은 내려놓으셔도 좋습니다.
+    body: `2027년 새해가 밝았어요! 복 많이 받으세요! 바쁘게 사느라 겉으론 괜찮은 척하면서 속으로 애쓰셨을 시간이 많았을 것 같아요. 올해는 그 무거운 마음 조금은 내려놓으셔도 좋습니다.
 
 긁으면 긁는 대로 당첨되고, 통장에 기분 좋은 숫자만 찍히는 한 해였으면 좋겠어요. 커피 쿠폰부터 로또 1등까지 행운이 줄 서서 기다리고 있을 거예요.
 
@@ -2272,8 +2272,7 @@ const DEFAULT_LETTERS = [
     desc: '사소한 행운부터 큰 대박까지 기분 좋은 일만 이어질 거예요!'
   },
   {
-    body: `안녕하세요, 드디어 2027년이네요! 새해 복 많이 받으세요.
-새해라고 대단한 목표는 세우지 않으셔도 괜찮아요. 하기 싫은 일 억지로 끌고 가지 않고, 밤에 누우면 걱정 없이 푹 잠드는 한 해였으면 좋겠어요.
+    body: `안녕하세요, 드디어 2027년이네요! 새해 복 많이 받으세요. 새해라고 대단한 목표는 세우지 않으셔도 괜찮아요. 하기 싫은 일 억지로 끌고 가지 않고, 밤에 누우면 걱정 없이 푹 잠드는 한 해였으면 좋겠어요.
 
 몸 안 아픈 게 제일 큰 복인 거 아시죠? 컨디션도 쭉 좋고, 아무 일정 없는 주말에 늦잠도 푹 자고요.
 
@@ -2282,8 +2281,7 @@ const DEFAULT_LETTERS = [
     desc: '몸도 마음도 편안하고 푹 쉴 수 있는 2027년이 될 거예요!'
   },
   {
-    body: `벌써 해가 바뀌었네요! 새해 복 많이 받으세요.
-정신없는 한 해였지만, 해야 할 일 다 해내시고 2027년을 맞이하신 거 정말 고생 많으셨어요.
+    body: `벌써 해가 바뀌었네요! 새해 복 많이 받으세요. 정신없는 한 해였지만, 해야 할 일 다 해내시고 2027년을 맞이하신 거 정말 고생 많으셨어요.
 
 올해는 타이밍이 잘 맞는 순간이 유독 많았으면 좋겠어요. 엘리베이터 누르자마자 오고, 가려던 맛집은 웨이팅 없고, 사고 싶던 건 딱 세일하는 소소한 행운들이 쌓였으면 좋겠네요.
 
@@ -2292,8 +2290,7 @@ const DEFAULT_LETTERS = [
     desc: '소소한 타이밍부터 큰 흐름까지 척척 잘 맞는 한 해가 될 거예요!'
   },
   {
-    body: `2027년 새해 복 많이 받으세요!
-살다 보면 별것도 아닌 말에 기운 빠질 때가 있잖아요. 작년에 마음 쓰였던 일들은 달력 뜯어 버리듯 깔끔하게 털어내고 가셨으면 좋겠어요.
+    body: `2027년 새해 복 많이 받으세요! 살다 보면 별것도 아닌 말에 기운 빠질 때가 있잖아요. 작년에 마음 쓰였던 일들은 달력 뜯어 버리듯 깔끔하게 털어내고 가셨으면 좋겠어요.
 
 올해는 같이 있으면 에너지가 채워지는 좋은 사람들만 곁에 남았으면 좋겠어요. 불편한 사람 때문에 감정 낭비할 일 없이, 어딜 가든 환영받는 2027년이 되실 거예요.
 
@@ -2302,8 +2299,7 @@ const DEFAULT_LETTERS = [
     desc: '같이 있으면 편안하고 힘이 되는 좋은 인연이 가득할 거예요!'
   },
   {
-    body: `드디어 2027년이에요! 새해 복 많이 받으세요.
-지난 한 해 열심히 달려오시느라 수고 많으셨어요. 남들 보기엔 별일 없어 보여도 본인만 아는 고민이 분명 많았을 텐데, 그 시간들이 좋은 결과로 돌아오리라고 믿어요.
+    body: `드디어 2027년이에요! 새해 복 많이 받으세요. 지난 한 해 열심히 달려오시느라 수고 많으셨어요. 남들 보기엔 별일 없어 보여도 본인만 아는 고민이 분명 많았을 텐데, 그 시간들이 좋은 결과로 돌아오리라고 믿어요.
 
 원하시던 일들이 하나씩 술술 풀려서 스스로 뿌듯한 순간이 많이 오면 좋겠어요. 쉴 땐 확실히 쉬고, 나한테 선물도 팍팍 주세요.
 
@@ -2312,8 +2308,7 @@ const DEFAULT_LETTERS = [
     desc: '그동안 애써 오신 일들이 기분 좋은 결과로 돌아올 거예요!'
   },
   {
-    body: `2027년 새해가 찾아왔어요! 새해 복 많이 받으세요.
-올해는 거창한 성공보다 하루 끝에 "오늘도 괜찮았다" 하고 웃으며 잠들 수 있는 날이 많았으면 좋겠어요.
+    body: `2027년 새해가 찾아왔어요! 새해 복 많이 받으세요. 올해는 거창한 성공보다 하루 끝에 "오늘도 괜찮았다" 하고 웃으며 잠들 수 있는 날이 많았으면 좋겠어요.
 
 좋아하는 노래 들으며 걷는 길, 맛있는 저녁 한 끼, 오랜만에 나눈 수다 같은 작은 기쁨이 2027년을 채워 줄 거예요.
 
@@ -2322,8 +2317,7 @@ const DEFAULT_LETTERS = [
     desc: '작은 행복들이 차곡차곡 쌓여 따뜻한 2027년이 될 거예요!'
   },
   {
-    body: `한 해가 이렇게 빨리 지나갔네요! 새해 복 많이 받으세요.
-2026년은 다사다난했지만, 잘 이겨내고 여기까지 오셨잖아요. 그동안 고생한 만큼 올해는 보상받는 한 해가 되었으면 좋겠어요.
+    body: `한 해가 이렇게 빨리 지나갔네요! 새해 복 많이 받으세요. 2026년은 다사다난했지만, 잘 이겨내고 여기까지 오셨잖아요. 그동안 고생한 만큼 올해는 보상받는 한 해가 되었으면 좋겠어요.
 
 돈 걱정 때문에 사고 싶은 걸 망설이지 않아도 되고, 먹고 싶은 걸 가격표 보며 고민하지 않아도 되는 넉넉한 한 해가 되길 바랄게요.
 
@@ -2332,8 +2326,7 @@ const DEFAULT_LETTERS = [
     desc: '보상도 행운도 넉넉하게 채워지는 든든한 한 해가 될 거예요!'
   },
   {
-    body: `새해 복 많이 받으세요! 드디어 2027년이 시작됐어요.
-올해는 어제보다 오늘이, 작년보다 올해가 더 재밌고 설레는 한 해였으면 좋겠어요. 해 보고 싶었던 취미도 슬쩍 시작하고, 가 보고 싶었던 곳도 훌쩍 다녀오시고요.
+    body: `새해 복 많이 받으세요! 드디어 2027년이 시작됐어요. 올해는 어제보다 오늘이, 작년보다 올해가 더 재밌고 설레는 한 해였으면 좋겠어요. 해 보고 싶었던 취미도 슬쩍 시작하고, 가 보고 싶었던 곳도 훌쩍 다녀오시고요.
 
 막상 해 보면 생각보다 잘 풀리는 일이 많을 거예요. 망설여지는 일이 있다면 좋은 기운 믿고 가볍게 도전해 보세요.
 
@@ -2342,8 +2335,7 @@ const DEFAULT_LETTERS = [
     desc: '재밌고 반짝이는 추억들이 가득 쌓이는 2027년이 될 거예요!'
   },
   {
-    body: `2027년 첫날, 새해 복 많이 받으세요!
-이 연하장을 열어 보셨다는 건 좋은 기운이 향하고 있다는 뜻이에요. 작년에 힘들었던 일은 몇 배로 좋은 일로 돌려받으시길 바랄게요.
+    body: `2027년 첫날, 새해 복 많이 받으세요! 이 연하장을 열어 보셨다는 건 좋은 기운이 향하고 있다는 뜻이에요. 작년에 힘들었던 일은 몇 배로 좋은 일로 돌려받으시길 바랄게요.
 
 억지로 참고 버티는 날보다 즐겁고 뿌듯한 날이 훨씬 많아지길 바랄게요.
 
@@ -2352,8 +2344,7 @@ const DEFAULT_LETTERS = [
     desc: '최고의 기운으로 가득 채워질 2027년을 응원해요!'
   },
   {
-    body: `어느새 2027년이네요! 새해에도 복 많이 받으세요.
-하겠다고 해 놓고 미룬 일들, 생각만 해도 찝찝하죠. 병원 예약, 밀린 서류, 방 정리, 답장 한 통 같은 것들이요. 그 숙제를 하나씩 지울 때마다 세상이 깨끗해지는 기분이 들었으면 좋겠어요.
+    body: `어느새 2027년이네요! 새해에도 복 많이 받으세요. 하겠다고 해 놓고 미룬 일들, 생각만 해도 찝찝하죠. 병원 예약, 밀린 서류, 방 정리, 답장 한 통 같은 것들이요. 그 숙제를 하나씩 지울 때마다 세상이 깨끗해지는 기분이 들었으면 좋겠어요.
 
 거창한 다짐은 안 해도 돼요. 미뤄 둔 일 하나만 끝내도 그날은 뿌듯하니까요.
 
@@ -2362,8 +2353,7 @@ const DEFAULT_LETTERS = [
     desc: '미뤄 둔 일들이 하나둘 해결되면서 속이 시원해질 거예요!'
   },
   {
-    body: `2027년이 시작됐어요. 첫 월급날부터 기분 좋게 출발하시길 빌게요.
-월급날 통장에 찍히는 숫자를 볼 때마다 웃음이 나는 달이 많았으면 좋겠어요. 카드값 내고도 조금 남아서, 고민하던 것 하나쯤은 담을 수 있는 달들이요.
+    body: `2027년이 시작됐어요. 첫 월급날부터 기분 좋게 출발하시길 빌게요. 월급날 통장에 찍히는 숫자를 볼 때마다 웃음이 나는 달이 많았으면 좋겠어요. 카드값 내고도 조금 남아서, 고민하던 것 하나쯤은 담을 수 있는 달들이요.
 
 보너스도 생각보다 살짝 더 나와서 혼자 만세 부르는 날도 있으면 좋겠고요. 매달 꼬박꼬박, 알맞게 더 들어오면 충분해요.
 
@@ -2372,8 +2362,7 @@ const DEFAULT_LETTERS = [
     desc: '월급날마다 통장이 넉넉해지고 보너스도 쏠쏠할 거예요!'
   },
   {
-    body: `2027년 새해, 복 많이 받으세요! 올해는 어디론가 훌쩍 떠나고 싶어질 거예요.
-짐 싸서 떠나는 여행 한 번쯤은 다녀오셨으면 좋겠어요. 공항 가는 길의 설렘, 낯선 동네에서 지도 보며 헤매다 들어간 가게가 맛있었던 기분 같은 거요.
+    body: `2027년 새해, 복 많이 받으세요! 올해는 어디론가 훌쩍 떠나고 싶어질 거예요. 짐 싸서 떠나는 여행 한 번쯤은 다녀오셨으면 좋겠어요. 공항 가는 길의 설렘, 낯선 동네에서 지도 보며 헤매다 들어간 가게가 맛있었던 기분 같은 거요.
 
 멀리 안 가도 괜찮아요. 기차 타고 두 시간 거리, 가고 싶었던 도시 하나면 충분하니까요.
 
@@ -2382,8 +2371,7 @@ const DEFAULT_LETTERS = [
     desc: '짐 싸는 설렘과 낯선 풍경이 기다리는 한 해가 될 거예요!'
   },
   {
-    body: `새해 인사가 조금 늦었네요. 2027년 복 많이 받으세요.
-자기 전에 별것 아닌 일로 걱정 키우고, 남들 눈치 보느라 하루 다 쓴 적 있으시죠. 그런 걱정에 에너지 뺏기지 마세요.
+    body: `새해 인사가 조금 늦었네요. 2027년 복 많이 받으세요. 자기 전에 별것 아닌 일로 걱정 키우고, 남들 눈치 보느라 하루 다 쓴 적 있으시죠. 그런 걱정에 에너지 뺏기지 마세요.
 
 하고 싶은 말은 삼키지 말고, 싫은 건 싫다고 해도 되는 사람들 사이에 계셨으면 좋겠어요. 남 시선 신경 쓰는 만큼 내가 편한 시간이 훨씬 많아지면 좋겠어요.
 
@@ -2392,8 +2380,7 @@ const DEFAULT_LETTERS = [
     desc: '괜한 걱정과 남의 눈치에서 벗어나 편안해질 거예요!'
   },
   {
-    body: `새해 복 많이 받으세요! 2027년에는 뭐 하나 새로 푹 빠져 보셨으면 좋겠어요.
-작년부터 눈독 들이던 거 있잖아요. 악기든 요리든 운동이든, 멋있어 보여서 저장만 해 둔 그 취미요. 올해는 그걸 한번 시작해 보는 거예요.
+    body: `새해 복 많이 받으세요! 2027년에는 뭐 하나 새로 푹 빠져 보셨으면 좋겠어요. 작년부터 눈독 들이던 거 있잖아요. 악기든 요리든 운동이든, 멋있어 보여서 저장만 해 둔 그 취미요. 올해는 그걸 한번 시작해 보는 거예요.
 
 잘하지 못해도 괜찮아요. 퇴근하고 그 생각에 걸음이 빨라지고 주말이 기다려지는 것만으로도 충분하니까요.
 
@@ -2402,8 +2389,7 @@ const DEFAULT_LETTERS = [
     desc: '새로 푹 빠질 취미 하나를 만나는 한 해가 될 거예요!'
   },
   {
-    body: `2027년엔 맛있는 거 먹는 복이 넘치는 한 해였으면 좋겠어요. 새해 복 많이 받으세요!
-가고 싶던 맛집은 웨이팅 없이 들어가고, 주문한 메뉴는 기대보다 더 맛있고, 배달 음식은 식어서 오지 않는 그런 날들이요.
+    body: `2027년엔 맛있는 거 먹는 복이 넘치는 한 해였으면 좋겠어요. 새해 복 많이 받으세요! 가고 싶던 맛집은 웨이팅 없이 들어가고, 주문한 메뉴는 기대보다 더 맛있고, 배달 음식은 식어서 오지 않는 그런 날들이요.
 
 뭐 먹을지 고민하는 시간도 꽤 행복한 거 아시죠? 살찔 걱정은 잠깐 접어 두고, 같이 먹을 사람 곁에 있는 것도 덤으로 챙기세요.
 
@@ -2412,8 +2398,7 @@ const DEFAULT_LETTERS = [
     desc: '먹는 것마다 다 맛있고 배부른 한 해가 될 거예요!'
   },
   {
-    body: `2027년이 왔어요. 새해 복 많이 받으시고, 계절마다 좋은 날을 다 챙겨 보세요.
-봄에는 벚꽃 보러 가고, 여름에는 수박 한 통, 가을에는 단풍길 걷고, 겨울에는 붕어빵 하나 들고 오는 그런 거요.
+    body: `2027년이 왔어요. 새해 복 많이 받으시고, 계절마다 좋은 날을 다 챙겨 보세요. 봄에는 벚꽃 보러 가고, 여름에는 수박 한 통, 가을에는 단풍길 걷고, 겨울에는 붕어빵 하나 들고 오는 그런 거요.
 
 바쁘니까 미루다 보면 계절이 훌쩍 지나가 있잖아요. 2027년엔 계절이 길게 느껴질 만큼 그때그때의 좋은 날을 놓치지 않으시길 바랄게요.
 
@@ -2422,8 +2407,7 @@ const DEFAULT_LETTERS = [
     desc: '봄여름가을겨울, 그때그때 좋은 날을 다 챙기는 한 해가 될 거예요!'
   },
   {
-    body: `새해 복 많이 받으세요! 혹시 올해 생일이 안 지나셨다면 미리 드릴 말이 있어요.
-2027년 생일날은 좋은 일들이 겹쳐서 올 거예요. 아침부터 반가운 연락이 오고, 오랜만에 만난 얼굴이 반겨 주고, 저녁엔 케이크까지 챙겨 먹게 되는 날이요.
+    body: `새해 복 많이 받으세요! 혹시 올해 생일이 안 지나셨다면 미리 드릴 말이 있어요. 2027년 생일날은 좋은 일들이 겹쳐서 올 거예요. 아침부터 반가운 연락이 오고, 오랜만에 만난 얼굴이 반겨 주고, 저녁엔 케이크까지 챙겨 먹게 되는 날이요.
 
 생일이 이미 지났어도 상관없어요. 한 살 더 먹은 걸 축하받을 일이 늘었다는 뜻이니까요.
 
@@ -2432,8 +2416,7 @@ const DEFAULT_LETTERS = [
     desc: '올해 생일을 비롯해 기분 좋은 날이 자주 찾아올 거예요!'
   },
   {
-    body: `새해 첫 인사를 드려요. 2027년은 남들 속도 말고 내 속도로 가셨으면 좋겠어요.
-주변은 다 앞서 보이고 나만 제자리인 것 같은 날이 있잖아요. 그런 날엔 천천히 가도 괜찮다고 말해 주고 싶어요.
+    body: `새해 첫 인사를 드려요. 2027년은 남들 속도 말고 내 속도로 가셨으면 좋겠어요. 주변은 다 앞서 보이고 나만 제자리인 것 같은 날이 있잖아요. 그런 날엔 천천히 가도 괜찮다고 말해 주고 싶어요.
 
 늦어도 제대로 도착하면 잘 간 거니까요. 조급한 시간만큼 내가 어제보다 나아진 걸 알아봐 주는 한 해면 좋겠어요.
 
@@ -2442,8 +2425,7 @@ const DEFAULT_LETTERS = [
     desc: '남과 비교 없이 내 걸음대로 단단하게 나아가는 한 해가 될 거예요!'
   },
   {
-    body: `새해 복 많이 받으세요! 2027년은 귀가 즐거운 한 해였으면 좋겠어요.
-셔플로 돌린 노래가 딱 지금 기분에 맞게 나오고, 오래 좋아하던 노래가 가게에서 흘러나오고, 자연스레 콧노래가 나오는 순간들이요.
+    body: `새해 복 많이 받으세요! 2027년은 귀가 즐거운 한 해였으면 좋겠어요. 셔플로 돌린 노래가 딱 지금 기분에 맞게 나오고, 오래 좋아하던 노래가 가게에서 흘러나오고, 자연스레 콧노래가 나오는 순간들이요.
 
 출근길에 힘이 되는 노래 하나, 밤에 산책할 때 발맞춰 줄 노래 하나가 있으면 그날이 조금 더 좋아질 거예요.
 
@@ -2452,8 +2434,7 @@ const DEFAULT_LETTERS = [
     desc: '기분에 딱 맞는 노래가 늘 곁에 있는 한 해가 될 거예요!'
   },
   {
-    body: `사진 남기고 싶은 날이 많은 한 해였으면 좋겠어요. 새해 복 많이 받으세요!
-맛있게 먹은 밥, 예쁜 꽃, 웃다가 흔들려서 더 마음에 드는 사진 같은 것들이요. 몇 년 뒤에 봐도 그날 기분이 살아나는 사진들이면 좋겠어요.
+    body: `사진 남기고 싶은 날이 많은 한 해였으면 좋겠어요. 새해 복 많이 받으세요! 맛있게 먹은 밥, 예쁜 꽃, 웃다가 흔들려서 더 마음에 드는 사진 같은 것들이요. 몇 년 뒤에 봐도 그날 기분이 살아나는 사진들이면 좋겠어요.
 
 거창한 기록은 아니어도 괜찮아요. 찍어 둔 사진 한 장으로도 그날의 나를 떠올릴 수 있으니까요.
 
@@ -2462,8 +2443,7 @@ const DEFAULT_LETTERS = [
     desc: '기분 좋은 순간들이 사진처럼 차곡차곡 남는 한 해가 될 거예요!'
   },
   {
-    body: `올해는 주말마다 기다려지는 게 하나씩 있었으면 좋겠어요. 2027년 새해 복 많이 받으세요!
-재밌는 드라마가 다음 화를 기다리게 하고, 읽다 만 책이 가방에서 나를 부르고, 보고 싶던 영화가 TV에 나오는 그런 주말이요.
+    body: `올해는 주말마다 기다려지는 게 하나씩 있었으면 좋겠어요. 2027년 새해 복 많이 받으세요! 재밌는 드라마가 다음 화를 기다리게 하고, 읽다 만 책이 가방에서 나를 부르고, 보고 싶던 영화가 TV에 나오는 그런 주말이요.
 
 몰아 보는 것도, 한 권을 천천히 넘기는 것도 다 좋아요. 그냥 좋아서 하는 거니까요.
 
@@ -2472,8 +2452,7 @@ const DEFAULT_LETTERS = [
     desc: '재미있는 드라마와 책이 주말마다 기다려지는 한 해가 될 거예요!'
   },
   {
-    body: `드디어 2027년이군요. 새해 복 많이 받으세요!
-올해는 방이나 집 안에 마음에 드는 물건 하나쯤 새로 들여 보세요. 창가에 화분 하나, 마음에 든 머그컵 하나, 폭신한 이불 같은 거요.
+    body: `드디어 2027년이군요. 새해 복 많이 받으세요! 올해는 방이나 집 안에 마음에 드는 물건 하나쯤 새로 들여 보세요. 창가에 화분 하나, 마음에 든 머그컵 하나, 폭신한 이불 같은 거요.
 
 큰돈 들이지 않아도 괜찮아요. 하루 끝나고 집에 왔을 때 아까보다 마음에 드는 내 공간이 있으면 하루가 더 나아지더라고요.
 
@@ -2482,8 +2461,7 @@ const DEFAULT_LETTERS = [
     desc: '퇴근하고 돌아가고 싶은 내 공간이 조금 더 예뻐지는 한 해가 될 거예요!'
   },
   {
-    body: `2027년이면 또 한 살 더 먹었네요. 나이만 먹는 거니까 새해 복은 많이 받으세요!
-어른이 되라는 말은 안 들으셔도 돼요. 편의점 디저트 앞에서 고민하고, 귀여운 거 보면 눈 돌아가는 그대로 지내셔도 괜찮아요.
+    body: `2027년이면 또 한 살 더 먹었네요. 나이만 먹는 거니까 새해 복은 많이 받으세요! 어른이 되라는 말은 안 들으셔도 돼요. 편의점 디저트 앞에서 고민하고, 귀여운 거 보면 눈 돌아가는 그대로 지내셔도 괜찮아요.
 
 신기하게도 나이는 먹는 만큼 챙길 것도 늘어서, 작년보다 조금 더 여유롭고 덜 급한 사람이 되어 있을 거예요.
 
@@ -2492,8 +2470,7 @@ const DEFAULT_LETTERS = [
     desc: '나이만 한 살 먹고 마음은 그대로인 즐거운 한 해가 될 거예요!'
   },
   {
-    body: `2027년에는 동네 단골 하나쯤 생겼으면 좋겠어요. 새해 복 많이 받으세요!
-자주 가는 카페 사장님이 얼굴을 알아보고 반겨 주고, 문 열자마자 좋아하는 자리가 비어 있고, 작은 서비스까지 주는 그런 곳이요.
+    body: `2027년에는 동네 단골 하나쯤 생겼으면 좋겠어요. 새해 복 많이 받으세요! 자주 가는 카페 사장님이 얼굴을 알아보고 반겨 주고, 문 열자마자 좋아하는 자리가 비어 있고, 작은 서비스까지 주는 그런 곳이요.
 
 꼭 카페 아니어도 괜찮아요. 단골 빵집이든 세탁소든, 내가 있다는 걸 알아봐 주는 곳 하나가 있으면 든든하더라고요.
 
@@ -2841,6 +2818,13 @@ const CHARM_BASE_W = 480, CHARM_BASE_H = 236;
 // 편지지 하단선 y: 스토리(996×1923) 1812 / PNG(996×1308) 1209 — letter-paper*.png 픽셀에서 확인한 값
 const CHARM_STORY_BOTTOM_LINE = 1812;
 const CHARM_PNG_BOTTOM_LINE = 1209;
+// 편지지 가로선(From. 아래) 아랫부분 y: PNG(996×1308) 458 / 스토리(996×1923) 455 — letter-paper*.png 픽셀에서 확인한 값
+const LETTER_PNG_TOP_LINE_BOTTOM = 458;
+const LETTER_STORY_TOP_LINE_BOTTOM = 455;
+// 가로선 아래에서 본문 첫 줄 글자 윗부분까지의 상단 여백(996px 폭 기준 px)과 본문 줄 간격
+const LETTER_PNG_TOP_GAP = 40;
+const LETTER_STORY_TOP_GAP = 80;
+const LETTER_LINE_HEIGHT_RATIO = 1.58;
 // PNG 저장용: 하단선 위 최소 124px(스티커 자리 110 + 가장자리 10×2)를 남기고 본문이 끝나도록 본문 최대 y를 제한
 const CHARM_PNG_TEXT_MAX_Y = 1085;
 const CHARM_PNG_MIN_EDGE_GAP = 10, CHARM_PNG_MAX_EDGE_GAP = 28, CHARM_PNG_TARGET_ZONE_H = 110;
@@ -2895,15 +2879,37 @@ function charmSpecKey(spec) {
     spec.sides.map(s => `${s.ch}${s.x.toFixed(2)},${s.y.toFixed(2)},${s.size}`).join('/')].join('|');
 }
 
-// 공백(어절) 단위 줄바꿈 — 한 어절이 한 줄보다 아주 길 때만 글자 단위로 분할
+// 1글자 어절(예: "문", "다", "쓴")은 다음 어절과 줄바꿈 없는 공백(NBSP)으로 이어 둔다 —
+// HTML(keep-all)에서도 "문 / 열자마자"처럼 1글자 어절이 줄 끝에 홀로 걸리는 어색한 줄바꿈을 막는다.
+function bindShortWords(text) {
+  return String(text || '').split('\n').map(para => {
+    const words = para.split(' ').filter(w => w !== '');
+    let out = '';
+    for (let i = 0; i < words.length; i++) {
+      if (i > 0) out += Array.from(words[i - 1]).length === 1 ? '\u00A0' : ' ';
+      out += words[i];
+    }
+    return out;
+  }).join('\n');
+}
+
+// 공백(어절) 단위 줄바꿈 — 한 어절이 한 줄보다 아주 길 때만 글자 단위로 분할.
+// 1글자 어절은 다음 어절과 한 덩어리로 묶어(연속 1글자 어절도 이어서 묶음) 한 줄 끝에 1글자만 남지 않게 한다.
 function wrapCanvasText(ctx, para, maxW) {
   if (!para) return [''];
   const lines = [];
-  const words = para.split(' ');
+  const rawWords = para.split(' ').filter(w => w !== '');
+  const chunks = [];
+  for (let i = 0; i < rawWords.length; i++) {
+    let word = rawWords[i];
+    while (Array.from(word.split(' ').pop()).length === 1 && i + 1 < rawWords.length) {
+      word += ' ' + rawWords[++i];
+    }
+    chunks.push(word);
+  }
   let cur = '';
   const flush = () => { if (cur) { lines.push(cur); cur = ''; } };
-  for (const word of words) {
-    if (word === '') { if (cur) cur += ' '; continue; }
+  for (const word of chunks) {
     const test = cur ? cur + ' ' + word : word;
     if (cur && ctx.measureText(test).width > maxW) flush();
     if (!cur) {
@@ -3066,7 +3072,11 @@ async function renderLetterCanvas(storyMode) {
   ctx.fillText(currentUser.name || '친구', w * 0.160, h * (isStory ? 0.156 : 0.220));
 
   ctx.fillStyle = '#4A2728';
-  const startY = h * (isStory ? 0.295 : 0.375);
+  // 본문 첫 줄 위치: 가로선(From. 아래)과 첫 줄 글자 윗부분 사이에 눈으로 시원한 상단 여백을 둔다.
+  // 알파벳 기준선(textBaseline='alphabetic')으로 그리므로 기준선 = 가로선 아래끝 + 상단 여백 + 글자 윗높이(ascent).
+  const scaleW = w / 996; // 가로선 위치를 측정한 letter-paper*.png 기준 폭
+  const topLineBottomY = (isStory ? LETTER_STORY_TOP_LINE_BOTTOM : LETTER_PNG_TOP_LINE_BOTTOM) * scaleW;
+  const topGap = (isStory ? LETTER_STORY_TOP_GAP : LETTER_PNG_TOP_GAP) * scaleW;
   // PNG 저장은 하단선 위에 랜덤 문구 스티커 자리가 남도록 본문 최대 y를 조금 낮춘다 (스토리는 기존 그대로)
   const pngBottomLineY = Math.round(h * (CHARM_PNG_BOTTOM_LINE / CHARM_PNG_REF_H));
   const pngTextMaxY = Math.round(h * (CHARM_PNG_TEXT_MAX_Y / CHARM_PNG_REF_H));
@@ -3074,11 +3084,15 @@ async function renderLetterCanvas(storyMode) {
   const maxW = w * 0.81;
   let bodySize = Math.round(w * 0.032);
   let wrapped = [];
+  let startY = 0, ascent = 0;
   const rawParas = (currentUser.body || '').split('\n');
 
   while (bodySize >= 18) {
     ctx.font = `400 ${bodySize}px Pretendard, sans-serif`;
-    const lineH = bodySize * 1.62;
+    const lineH = bodySize * LETTER_LINE_HEIGHT_RATIO;
+    ascent = ctx.measureText('2027년 가나다').actualBoundingBoxAscent;
+    if (!(ascent > 0)) ascent = bodySize * 0.84;
+    startY = topLineBottomY + topGap + ascent;
     wrapped = [];
     for (const para of rawParas) {
       const lines = wrapCanvasText(ctx, para, maxW);
@@ -3089,7 +3103,7 @@ async function renderLetterCanvas(storyMode) {
   }
 
   ctx.font = `400 ${bodySize}px Pretendard, sans-serif`;
-  const finalLineH = bodySize * 1.62;
+  const finalLineH = bodySize * LETTER_LINE_HEIGHT_RATIO;
   let y = startY;
   wrapped.forEach(line => {
     if (line) ctx.fillText(line, w * 0.095, y);
@@ -3104,7 +3118,10 @@ async function renderLetterCanvas(storyMode) {
         minEdgeGap: CHARM_PNG_MIN_EDGE_GAP, maxEdgeGap: CHARM_PNG_MAX_EDGE_GAP, targetZoneH: CHARM_PNG_TARGET_ZONE_H
       });
   window.__lastLetterRender = {
-    storyMode: isStory, bodySize, lineCount: wrapped.length, startY, endY: +endY.toFixed(1), finalLineH: +finalLineH.toFixed(2), maxY: +maxY.toFixed(1), charm
+    storyMode: isStory, bodySize, lineCount: wrapped.length, startY: +startY.toFixed(1), ascent: +ascent.toFixed(1),
+    topLineBottomY: +topLineBottomY.toFixed(1), topGap: +topGap.toFixed(1), inkTop: +(startY - ascent).toFixed(1),
+    inkGap: +(startY - ascent - topLineBottomY).toFixed(1),
+    endY: +endY.toFixed(1), finalLineH: +finalLineH.toFixed(2), maxY: +maxY.toFixed(1), lines: wrapped, charm
   };
 
   return c.toDataURL('image/png');
