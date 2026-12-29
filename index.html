@@ -3,12 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🎆 2027 새해 연하장 (시안)</title>
+<title>🎆 2027 새해 연하장</title>
+<meta name="description" content="2026년 달력을 뜯고, 2027년 첫 편지와 타로 운세를 받아보세요 💌">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 새해 연하장">
+<meta property="og:title" content="🎆 2027 새해 연하장 — 도영이의 첫 번째 편지">
+<meta property="og:description" content="2026년 달력을 뜯고, 2027년 첫 편지와 타로 운세를 받아보세요 💌">
+<meta property="og:image" content="https://ehdud630-debug.github.io/happynewyear2027/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ehdud630-debug.github.io/happynewyear2027/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎆 2027 새해 연하장">
+<meta name="twitter:description" content="2026년 달력을 뜯고, 2027년 첫 편지와 타로 운세를 받아보세요 💌">
+<meta name="twitter:image" content="https://ehdud630-debug.github.io/happynewyear2027/assets/og-image.png">
+<meta name="theme-color" content="#6C2722">
 <style>
 @font-face {
   font-family: 'Masa Boo';
   src: url('assets/MasaBoo.ttf') format('truetype');
   font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Galmuri11';
+  src: url('assets/Galmuri11.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -467,7 +489,7 @@ body {
   height: 10.5%;
   border: none;
   outline: none;
-  background: transparent;
+  background: #F5ECE3;
   text-align: center;
   font-family: 'Pretendard', -apple-system, sans-serif;
   font-size: 20px;
@@ -476,9 +498,14 @@ body {
   letter-spacing: -0.02em;
   border-radius: 6px;
 }
+.name-figma-input::placeholder {
+  color: #7E5E58;
+  opacity: 1;
+  font-weight: 700;
+}
 .name-figma-input:focus,
 .name-figma-input.has-value {
-  background: #F5EDE3;
+  background: #F5ECE3;
 }
 .name-figma-btn {
   position: absolute;
@@ -602,7 +629,7 @@ body {
 .tilt-stage {
   width: 100%;
   perspective: 1200px;
-  touch-action: none;
+  touch-action: pan-y;
   cursor: grab;
 }
 .tilt-stage:active { cursor: grabbing; }
@@ -683,6 +710,7 @@ body {
   white-space: pre-line;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   scrollbar-width: none;
 }
 .letter-overlay-body::-webkit-scrollbar {
@@ -763,8 +791,8 @@ body {
   position: absolute;
   left: 6%;
   right: 6%;
-  top: 33%;
-  bottom: 5%;
+  top: 36.5%;
+  bottom: 3.5%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -990,17 +1018,47 @@ body {
   background: rgba(246, 239, 230, 0.88);
 }
 .stamp.stamped .stamp-mark { opacity: 0.92; transform: scale(1) rotate(-14deg); }
+/* 2027 우표칸 소인 도장 (탭하면 쾅) */
+#stampBtn { -webkit-tap-highlight-color: transparent; }
+#stampBtn .postmark {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  opacity: 0;
+  transform: scale(1.8) rotate(-22deg);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  overflow: visible;
+}
+#stampBtn.stamped .postmark {
+  opacity: 0.88;
+  animation: stampSlam 340ms cubic-bezier(0.2, 1.35, 0.4, 1) both;
+}
+@keyframes stampSlam {
+  0%   { opacity: 0;    transform: scale(2.15) rotate(-30deg); }
+  55%  { opacity: 0.96; transform: scale(0.9) rotate(-11deg); }
+  75%  { opacity: 0.92; transform: scale(1.04) rotate(-15deg); }
+  100% { opacity: 0.88; transform: scale(1) rotate(-14deg); }
+}
 .refold-btn {
-  margin-top: 8px;
+  margin-top: 10px;
   appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 11px;
+  border: 1px solid rgba(107, 20, 29, 0.32);
+  background: rgba(255, 253, 250, 0.78);
+  color: #6B141D;
+  font-size: 12px;
+  font-weight: 700;
   text-decoration: underline;
+  text-underline-offset: 3px;
+  letter-spacing: 0.01em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  min-height: 32px;
   cursor: pointer;
   font-family: inherit;
 }
+.refold-btn:active { background: rgba(107, 20, 29, 0.1); }
 
 .pc-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 12px; align-items: start; }
 .mini-polaroid {
@@ -1136,23 +1194,35 @@ body {
   box-shadow: 0 4px 10px rgba(45, 10, 15, 0.14);
 }
 .picked-tarot-meta { flex: 1; min-width: 0; }
-.picked-tarot-sub { font-size: 10px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.04em; margin-bottom: 2px; }
-.fortune-kw { font-family: Hahmlet, serif; font-size: 14.5px; font-weight: 700; color: var(--theme); text-align: left; margin-bottom: 0; }
-.fortune-grid { display: flex; flex-direction: column; gap: 4.5px; }
-.f-row { font-size: 11px; line-height: 1.42; color: var(--ink); }
+.picked-tarot-sub { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.03em; margin-bottom: 2px; }
+.picked-tarot-mini .mini-name {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.08;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.fortune-kw { font-family: Hahmlet, serif; font-size: 15.5px; font-weight: 700; color: var(--theme); text-align: left; margin-bottom: 0; }
+.fortune-grid { display: flex; flex-direction: column; gap: 5px; }
+.f-row { font-size: 12.5px; line-height: 1.45; color: var(--ink); }
 .f-row b { color: var(--theme); margin-right: 4px; }
 
 .dock {
   margin-top: 14px;
   background: var(--pill);
   border-radius: 999px;
-  padding: 6px 8px;
+  padding: 6px 6px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
+  max-width: 100%;
 }
 .dock-btn {
   appearance: none;
@@ -1160,12 +1230,14 @@ body {
   background: transparent;
   color: rgba(255, 255, 255, 0.82);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 8px 11px;
   border-radius: 999px;
   cursor: pointer;
   min-height: 36px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .dock-btn.active { background: #FFFFFF; color: #111214; }
 .dock-btn.accent { background: var(--theme); color: #FFFFFF; }
@@ -1189,11 +1261,28 @@ body {
   background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: 10px;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ink);
   word-break: break-all;
   user-select: text;
+  max-width: 100%;
 }
+.share-url-box.show { display: block; }
+.share-url-text { text-align: center; font-weight: 600; } 
+.share-url-actions { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.share-copy-btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  background: #6B141D;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.share-copy-btn:active { transform: scale(0.96); }
 .modal {
   position: fixed;
   inset: 0;
@@ -1371,7 +1460,7 @@ html, body {
   <section class="step" id="step2">
     <div class="name-figma-frame">
       <img class="name-figma-bg" src="assets/name-input.png" alt="이름 입력">
-      <input class="name-figma-input" id="friendName" type="text" maxlength="15" autocomplete="off" aria-label="이름을 입력하세요">
+      <input class="name-figma-input" id="friendName" type="text" maxlength="15" autocomplete="off" placeholder="이름을 입력하세요" aria-label="이름을 입력하세요">
       <button class="name-figma-btn" id="openEnvBtn" type="button" aria-label="편지 받아보기"></button>
     </div>
   </section>
@@ -1408,7 +1497,17 @@ html, body {
           </div>
           <div class="letter-scroll-fade" id="letterScrollFade" aria-hidden="true"></div>
           <div class="letter-scroll-cue" id="letterScrollCue" aria-hidden="true">↓ 아래로 내려보세요</div>
-          <div id="stampBtn" style="position:absolute;right:7%;top:15%;width:18%;height:16%;cursor:pointer;" title="소인 찍기"></div>
+          <div id="stampBtn" style="position:absolute;right:7%;top:15%;width:18%;height:16%;cursor:pointer;" title="우표 소인 찍기" role="button" aria-label="2027 소인 찍기" tabindex="0">
+            <svg class="postmark" viewBox="0 0 160 160" aria-hidden="true">
+              <g fill="none" stroke="#6B141D">
+                <circle cx="80" cy="80" r="68" stroke-width="5"/>
+                <circle cx="80" cy="80" r="56" stroke-width="2" stroke-dasharray="3 5"/>
+              </g>
+              <text x="80" y="52" text-anchor="middle" font-family="'Masa Boo', 'Pretendard', sans-serif" font-size="10.5" letter-spacing="0.8" fill="#6B141D">HAPPY NEW YEAR</text>
+              <text x="80" y="99" text-anchor="middle" font-family="'Galmuri11', 'Pretendard', sans-serif" font-size="40" fill="#6B141D">2027</text>
+              <text x="80" y="123" text-anchor="middle" font-family="'Pretendard', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#6B141D">FROM. 도영</text>
+            </svg>
+          </div>
         </div>
         <img id="preloadTallLetter" src="assets/letter-paper-tall.png" alt="" style="display:none;">
       </div>
@@ -1500,6 +1599,14 @@ const LETTERS = {
 
 2027년엔 고생한 만큼 좋은 일만 많았으면 좋겠어. 타지에서 서러웠던 거 다 보상받게 올해 운 다 네가 가져가 버려. 1월에 보자!`
   },
+  '이세희': {
+    body: `세희야 벌써 2027년이네
+일본 워홀 가서 혼자 지내느라 고생 많았지! 얼굴 못 본 지 오래돼서 가끔 네 생각 많이 나더라. 그래도 거기서 잘 지내는 거 보면 괜히 내가 다 뿌듯해.
+
+드디어 1월에 한국 온다니 진짜 반갑네! 오면 한국에서 맛있는 것도 먹고! 응가훠궈도 사주련.?
+
+2027년엔 고생한 만큼 좋은 일만 많았으면 좋겠어. 타지에서 서러웠던 거 다 보상받게 올해 운 다 네가 가져가 버려. 1월에 보자!`
+  },
   '나영': {
     body: `나영아 벌써 2027년이네 새해 복 많이 받아!
 작년 한 해 회사 다니느라 고생 많았는데 연봉까지 올랐다니 진짜 멋있다잉? 열심히 다닌 보람이 있네.
@@ -1508,7 +1615,23 @@ const LETTERS = {
 
 올해는 연봉 오른 김에 나 맛난 거 사주고 회사에서 꼴 보기 싫은 사람 운까지 네 쪽으로 다 땡겨와서 더 잘 풀리자. 2027년도 파이팅!`
   },
+  '고나영': {
+    body: `나영아 벌써 2027년이네 새해 복 많이 받아!
+작년 한 해 회사 다니느라 고생 많았는데 연봉까지 올랐다니 진짜 멋있다잉? 열심히 다닌 보람이 있네.
+
+요즘 다이어트까지 열심히 하면서 관리하는 거 보면 대단하기도 하고! 그래도 너무 굶으면서 스트레스받진 마. 나랑 만날 땐 맛있는 거 맘 편히 먹어야지 ㅋㅋ
+
+올해는 연봉 오른 김에 나 맛난 거 사주고 회사에서 꼴 보기 싫은 사람 운까지 네 쪽으로 다 땡겨와서 더 잘 풀리자. 2027년도 파이팅!`
+  },
   '선화': {
+    body: `선화야 벌써 2027년이네
+작년에 회사 일 때문에 스트레스 많이 받고 지쳤었잖아. 겉으론 늘 똑부러지게 잘 해내니까 남들은 몰라도, 혼자 속으로 얼마나 애썼을지 생각하면 괜히 속상하더라.
+
+올해는 너부터 제일 먼저 챙기걿아! 힘든 일 있으면 혼자 담아두지 말고 나한테 툴툴거려.
+
+작년에 너 힘들게 했던 일들은 다 액땜했다 치고, 올해는 좀 이기적으로 네 편한 대로만 살자!`
+  },
+  '이선화': {
     body: `선화야 벌써 2027년이네
 작년에 회사 일 때문에 스트레스 많이 받고 지쳤었잖아. 겉으론 늘 똑부러지게 잘 해내니까 남들은 몰라도, 혼자 속으로 얼마나 애썼을지 생각하면 괜히 속상하더라.
 
@@ -1525,6 +1648,14 @@ const LETTERS = {
 아무튼 올해는 거슬리는 애들 몫까지 다 제치고 승진운이랑 연애운 싹 다 네가 가져가라. 새해복 다 너꺼 ㅋ`
   },
   '소영': {
+    body: `소영아 벌써 2027년이네!
+취업 준비하느라 고생이 많지!? 그 와중에도 너만의 낭만 잃지 않고 하루하루 멋지게 지내는 거 보면 은근 질투나 ~
+
+조금 돌아가는 것 같아도 네가 쌓아온 것들이랑 그 좋은 감성은 어디 안 가니까 너무 조급해하지 마. 넌 결국 잘될 거라고 생각해.
+
+곧 나도 취준생 따라갈게. 26년 고생많았고 27년 너의 해가 될테니까 걱정말고 갬성 뽐내도록.`
+  },
+  '엄소영': {
     body: `소영아 벌써 2027년이네!
 취업 준비하느라 고생이 많지!? 그 와중에도 너만의 낭만 잃지 않고 하루하루 멋지게 지내는 거 보면 은근 질투나 ~
 
@@ -1607,9 +1738,9 @@ const LETTERS = {
   },
   '세렌님': {
     body: `세렌님, 벌써 2027년이네요!
-세렌님 전배온게 엊그제 같은데, 제 퇴사가 곧이네요 ㅠㅠ!!세렌님이랑 주고받던 짧은 이야기들이 얼마나 큰 힘이 되었는지,, 덕분에 마지막까지 쿠팡에서 즐거운(?)기억으로 떠나는 것 같아요!
+세렌님 전배온 게 엊그제 같은데, 제 퇴사가 곧이네요 ㅠㅠ!!세렌님이랑 주고받던 짧은 이야기들이 얼마나 큰 힘이 되었는지,, 덕분에 마지막까지 쿠팡에서 즐거운(?)기억으로 떠나는 것 같아요!
 
-그동안 저 챙겨 주신 덕분에 지치는 날들도 훨씬 덜 외롭게 지나올 수 있었어요!! 세렌님만의 따뜻하고 세심한 태도 덕분에 저도 모르게 위로받은 순간이 정말 많았답니다ㅠㅠ..
+그동안 저 챙겨 주신 덕분에 지치는 날들도 훨씬 덜 외롭게 지나올 수 있었어요!! 세렌님만의 따뜻하고 세심한 태도 덕분에 저도 모르게 위로받은 순간이 정말 많았습니다..
 
 괜히 속상하고 지치는 날이 생기진 않을지 걱정이 돼요. 회사 일에 너무 마음 쓰다 정작 본인 컨디션 놓치지 마시고, 힘드실 때는 잠깐 숨도 고르면서 세렌님 마음부터 제일 먼저 챙기셨으면 좋겠어요. 혼자 버티지 마시고 언제든 편하게 연락주세요! 우린 이제 카톡칭긔칭구니까!!
 
@@ -1648,28 +1779,25 @@ const LETTERS = {
 2027년엔 괜히 귀찮고 짜증 나는 일들은 싹 비켜 가고, 좋은 기운이랑 행운은 전부 한결이 쪽으로 몰려오길. 올해도 멋지게 잘 보내. 새해 복 많이 받아!`
   },
   '심규현': {
-    body: `야 심규현 벌써 2027년이다 이 XX야
-작년에도 지 맘대로 살고 정신 못 차리더니 벌써 한 살 더 먹었네. 진짜 언제까지 그렇게 살 건지 옆에서 보는 내가 다 속이 터진다. 제발 올해는 정신 좀 똑바로 차리고 살아라.
+    body: `규현아 2027년이다.
+올해도 얼굴 보면서 살 텐데 우리 적당히 덜 투닥거리고 화기애애하게 지내자. 나도 덜 틱틱거릴게.
 
-말 좀 듣고, 게으름 좀 그만 피우고, 네 앞가림은 이제 네가 알아서 좀 제대로 해. 매번 같은 걸로 잔소리하는 나도 지친다 진짜. 그래도 누나라고 이렇게 새해 연하장까지 써 주는 거 보면 네가 좀 감사해할 줄도 알아야 돼.
-
-그래도 가족이라고 한마디 보탠다. 2027년에는 그놈의 멍청한 짓거리 좀 줄이고, 너 건드리는 재수 없는 놈들 복까지 다 뺏어 와서 어떻게든 잘 풀려라. 건강이나 챙기고 정신 차려. 새해 복 많이 받아.`
+그리고 진짜 딱 하나만. 리밤이 산책 좀 자주 시켜 줘.
+새해 복 많이 받고 올해는 하는 일마다 잘 풀리길!`
   },
   '엄마': {
-    body: `엄마 벌써 2027년이네!
-지난해에도 가족들 챙기고 이것저것 신경 쓰느라 정말 고생 많았어. 평소엔 쑥스러워서 자주 말 못 하지만, 늘 내 곁에 있어 주고 든든하게 지켜 줘서 진짜 많이 고맙고 사랑해.
+    body: `엄마, 벌써 2027년이네.
+평소엔 말로 잘 못 하지만 늘 고맙고 사랑해. 올해는 우리 집 다 같이 웃는 날 많고 화기애애하게 잘 지내자.
 
-올해는 다 같이 바쁘게 각자 흩어져 지내기보다, 우리 가족끼리 맛있는 것도 먹고 도란도란 웃으면서 오붓하게 보내는 날들이 훨씬 더 많았으면 좋겠어. 거창한 거 없어도 그렇게 함께 행복하게 보내는 게 제일 큰 복이잖아.
-
-그리고 올해는 진짜 딱 하나만 꼭 부탁할게. 엄마 건강 생각해서 금연 꼭 성공하자. 2027년엔 엄마 속 썩이는 일 하나도 없고, 좋은 기운이랑 건강운은 전부 엄마한테 몰려오길. 많이 사랑하고 새해 복 많이 받아!`
+그리고 부탁 하나만! 건강 생각해서 올해는 담배 진짜 끊자.
+아프지 말고 새해 복 많이 받아!`
   },
   '오미숙': {
-    body: `엄마 벌써 2027년이네!
-지난해에도 가족들 챙기고 이것저것 신경 쓰느라 정말 고생 많았어. 평소엔 쑥스러워서 자주 말 못 하지만, 늘 내 곁에 있어 주고 든든하게 지켜 줘서 진짜 많이 고맙고 사랑해.
+    body: `엄마, 벌써 2027년이네.
+평소엔 말로 잘 못 하지만 늘 고맙고 사랑해. 올해는 우리 집 다 같이 웃는 날 많고 화기애애하게 잘 지내자.
 
-올해는 다 같이 바쁘게 각자 흩어져 지내기보다, 우리 가족끼리 맛있는 것도 먹고 도란도란 웃으면서 오붓하게 보내는 날들이 훨씬 더 많았으면 좋겠어. 거창한 거 없어도 그렇게 함께 행복하게 보내는 게 제일 큰 복이잖아.
-
-그리고 올해는 진짜 딱 하나만 꼭 부탁할게. 엄마 건강 생각해서 금연 꼭 성공하자. 2027년엔 엄마 속 썩이는 일 하나도 없고, 좋은 기운이랑 건강운은 전부 엄마한테 몰려오길. 많이 사랑하고 새해 복 많이 받아!`
+그리고 부탁 하나만! 건강 생각해서 올해는 담배 진짜 끊자.
+아프지 말고 새해 복 많이 받아!`
   }
 };
 
@@ -2002,7 +2130,7 @@ calTop.addEventListener('pointerup', (e) => {
 document.querySelectorAll('.chip').forEach(btn => {
   btn.addEventListener('click', () => {
     document.getElementById('friendName').value = btn.dataset.name;
-    document.getElementById('nameErr').classList.remove('show');
+    document.getElementById('nameErr')?.classList.remove('show');
   });
 });
 
@@ -2221,17 +2349,25 @@ function pickDefaultLetter(name) {
 }
 
 function resolveFriendLetter(rawName) {
-  const cleaned = String(rawName || '').trim();
-  if (LETTERS[cleaned]) return { name: cleaned, data: LETTERS[cleaned] };
-  const keys = Object.keys(LETTERS);
-  const partial = keys.filter(k => k.length >= 2 && (k.endsWith(cleaned) || k.includes(cleaned)));
-  if (partial.length === 1) {
-    return { name: partial[0], data: LETTERS[partial[0]] };
-  }
-  if (partial.length > 1) {
-    const firstBody = LETTERS[partial[0]].body;
-    if (partial.every(k => LETTERS[k].body === firstBody)) {
+  const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ');
+  const compact = cleaned.replace(/\s+/g, '');
+  if (cleaned && LETTERS[cleaned]) return { name: cleaned, data: LETTERS[cleaned] };
+  if (compact && LETTERS[compact]) return { name: compact, data: LETTERS[compact] };
+  // 부분 일치: 키와 입력 모두 2글자 이상일 때만 (1글자 오매칭 방지)
+  if (compact.length >= 2) {
+    const keys = Object.keys(LETTERS);
+    const partial = keys.filter(k => k.length >= 2 && (k.includes(compact) || compact.includes(k)));
+    if (partial.length === 1) {
       return { name: partial[0], data: LETTERS[partial[0]] };
+    }
+    if (partial.length > 1) {
+      // 입력 안에 키가 길게 들어 있을수록 우선 ('이세희님' → '이세희'), 같으면 선언 순서 유지 ('미라' → '정미라')
+      const score = k => (compact.includes(k) ? k.length : 0);
+      partial.sort((a, b) => score(b) - score(a));
+      const firstBody = LETTERS[partial[0]].body;
+      if (partial.every(k => LETTERS[k].body === firstBody)) {
+        return { name: partial[0], data: LETTERS[partial[0]] };
+      }
     }
   }
   return {
@@ -2256,8 +2392,15 @@ const tiltStage = document.getElementById('tiltStage');
 const tiltCard = document.getElementById('tiltCard');
 let tilting = false, startX = 0, startY = 0;
 
+function isLetterUnfolded() {
+  const uw = document.getElementById('unfoldedWrap');
+  return !!(uw && uw.classList.contains('show'));
+}
+
 tiltStage.addEventListener('pointerdown', (e) => {
   if (e.target.closest('#stampBtn') || e.target.closest('#polaroidBtn')) return;
+  // 펼친 상태에서는 편지 본문 터치를 tilt가 가로채지 않게 (세로 스크롤 보장)
+  if (isLetterUnfolded() && e.target.closest('#letterBody')) return;
   tilting = true;
   startX = e.clientX;
   startY = e.clientY;
@@ -2269,12 +2412,14 @@ window.addEventListener('pointermove', (e) => {
   const rx = Math.max(-14, Math.min(14, -(e.clientY - startY) * 0.14));
   tiltCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
 });
-window.addEventListener('pointerup', () => {
+function resetTilt() {
   if (!tilting) return;
   tilting = false;
   tiltCard.classList.remove('dragging');
   tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
-});
+}
+window.addEventListener('pointerup', resetTilt);
+window.addEventListener('pointercancel', resetTilt);
 
 document.getElementById('foldedLaceCard').addEventListener('click', (e) => {
   showFoldedState(false);
@@ -2285,10 +2430,18 @@ document.getElementById('refoldBtn').addEventListener('click', () => {
   showFoldedState(true);
 });
 
-document.getElementById('stampBtn').addEventListener('click', (e) => {
-  e.currentTarget.classList.toggle('stamped');
-  const r = e.currentTarget.getBoundingClientRect();
-  burstParticles(r.left + r.width / 2, r.top + r.height / 2, ['💌','❤️','✨']);
+const stampBtn = document.getElementById('stampBtn');
+function slamStamp() {
+  const wasStamped = stampBtn.classList.contains('stamped');
+  stampBtn.classList.remove('stamped');
+  void stampBtn.offsetWidth; // 애니메이션 재실행
+  if (!wasStamped) stampBtn.classList.add('stamped');
+  const r = stampBtn.getBoundingClientRect();
+  burstParticles(r.left + r.width / 2, r.top + r.height / 2, ['📮','★','♡','✨']);
+}
+stampBtn.addEventListener('click', slamStamp);
+stampBtn.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); slamStamp(); }
 });
 
 // Fan-spread 7 Real Tarot Cards (Shuffled)
@@ -2391,7 +2544,7 @@ function buildTarotDeck() {
       cards.forEach(c => { if (c !== card) c.classList.add('dim'); });
       card.classList.add('picked');
       document.getElementById('tarotHint').textContent = t.num + ' · ' + t.name + ' 카드를 뽑았어요 ✨';
-      document.getElementById('pickedTarotMini').innerHTML = `<div style="font-size:6.5px;font-weight:700;letter-spacing:0.06em;">${t.num}</div><svg width="28" height="34" viewBox="0 0 42 48" fill="none">${t.svg}</svg><div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:7px;font-weight:700;line-height:1;">${t.name}</div>`;
+      document.getElementById('pickedTarotMini').innerHTML = `<div style="font-size:6.5px;font-weight:700;letter-spacing:0.06em;">${t.num}</div><svg width="28" height="34" viewBox="0 0 42 48" fill="none">${t.svg}</svg><div class="mini-name" style="font-size:${t.name.length > 11 ? 5.1 : 6.4}px;">${t.name}</div>`;
       document.getElementById('pickedTarotSub').textContent = t.num + ' · ' + t.name;
       document.getElementById('fortuneKw').textContent = t.kw;
       document.getElementById('fortuneDesc').innerHTML = `
@@ -2465,21 +2618,224 @@ document.getElementById('toStep5Btn').addEventListener('click', () => {
   if (fromEl && currentUser) fromEl.textContent = currentUser.name || '';
   goStep('step5');
 });
-document.getElementById('omtHitBtn').addEventListener('click', () => {
-  document.getElementById('replyFormBtn').click();
-});
 document.getElementById('restartBtn').addEventListener('click', () => {
   calTorn = false;
   calDragging = false;
   calTop.classList.remove('torn', 'dragging');
   calTop.style.transform = '';
   syncStep1State();
-  document.getElementById('nameErr').classList.remove('show');
   document.getElementById('friendName').value = '';
+  document.getElementById('friendName').classList.remove('has-value');
+  document.getElementById('omtCompose').classList.remove('show');
+  document.getElementById('omtDoneBox').classList.remove('show');
+  document.getElementById('shareUrlBox').classList.remove('show');
+  stampBtn.classList.remove('stamped');
+  tiltCard.style.transform = '';
+  currentUser = { name: '', body: '', kw: '', desc: '' };
   goStep('step1');
 });
 
-function renderLetterCanvas(storyMode) {
+// ===== 인스타 스토리 PNG 글 밑 여백: 랜덤 픽셀 부적 20종 (Galmuri11) =====
+const CHARM_PHRASES = [
+  '우리 하루하루 내일을 기대하며 삽시다 .◜◡◝',
+  '올해는 성공할 수밖에 없어요 ^-^',
+  '2027년 좋은 운은 다 이쪽이에요 *.˚',
+  '적게 일하고 많이 버시는 한 해 되세요 ★',
+  '걱정하던 일들이 슬슬 풀릴 거예요 .·:*¨',
+  '올해는 유독 웃을 일이 많으실 거예요 ^^',
+  '나쁜 기운은 이미 작년에 다 두고 왔어요',
+  '우연히 마주친 행운이 크게 돌아와요 ☆',
+  '가시는 길마다 좋은 사람들만 만나실 거예요',
+  '맛있는 거 드시고 기분 풀리는 날이 잦을 거예요',
+  '별일 없는 평온함이 올해의 큰 복이에요',
+  '타이밍이 기가 막히게 맞아떨어지는 해예요',
+  '미뤄 둔 바람이 하나씩 이뤄질 차례예요',
+  '체력도 마음도 든든하게 차오르실 거예요',
+  '통장 잔고가 기분 좋게 두둑해지세요 ★',
+  '노력하신 만큼 확실히 돌려받으실 거예요',
+  '괜한 눈치 안 보고 편하게 지내실 수 있어요',
+  '올해의 작은 선택이 큰 행운으로 이어져요 .◜◡◝',
+  '사랑받고 아낌받는 순간이 넘치실 거예요 ♡',
+  '2027년 주인공 자리는 이미 예약 완료예요 ^-^'
+];
+const CHARM_DECORS = [
+  '// ◠ * >v< * ◠ //',
+  '^ ˚ * · - ♪ ♡ ♪ - · * ˚ ^',
+  '* ˚ ♪ ♫ ♪ ♡ ♪ ♫ ♪ ˚ *',
+  '= ★ = ★ = ★ =',
+  '╔═ · ♡ · ═╗',
+  '· - · ♪ ♡ ♪ · - ·'
+];
+const CHARM_SIDE_SYMBOLS = ['+', '=', '*'];
+// Galmuri11.ttf 실제 cmap 검사 결과: 부적에 쓰는 글자 중 이 목록만 글리프가 있고, 나머지는 대체 기호로 치환해 □ 깨짐 방지
+const GALMURI_CMAP_OK = new Set(Array.from('*+-./027:<=>^v¨·˚═╔╗◜◝◠◡★☆♡♪♫가간거걱게고공괜기길낌나날내넘년노눈는다대던도독돌되두둑둔드든들떨람랑려력례로료루뤄르리릴마막만많맛맞며미밍바밖받버별보복분쁜사삽선성세수순슬시신실씩아안약어없에연예오온올와완왔요우운웃유으은을음의이인일있자작잔장잦적정져좋주지질쪽차체치친크큰큼타택통편평풀하한할함해행확히'));
+const CHARM_GLYPH_FALLBACK = { '⋆': '*', '✦': '★', '✧': '☆', '✿': '♡', '❀': '♡' };
+
+function sanitizeCharmText(text) {
+  let out = '';
+  for (const ch of String(text || '')) {
+    if (ch === ' ' || GALMURI_CMAP_OK.has(ch)) { out += ch; continue; }
+    out += CHARM_GLYPH_FALLBACK[ch] || '*';
+  }
+  return out;
+}
+
+function pickRandomItem(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// 공백(어절) 단위 줄바꿈 — 한 어절이 한 줄보다 아주 길 때만 글자 단위로 분할
+function wrapCanvasText(ctx, para, maxW) {
+  if (!para) return [''];
+  const lines = [];
+  const words = para.split(' ');
+  let cur = '';
+  const flush = () => { if (cur) { lines.push(cur); cur = ''; } };
+  for (const word of words) {
+    if (word === '') { if (cur) cur += ' '; continue; }
+    const test = cur ? cur + ' ' + word : word;
+    if (cur && ctx.measureText(test).width > maxW) flush();
+    if (!cur) {
+      if (ctx.measureText(word).width > maxW) {
+        let piece = '';
+        for (const ch of word) {
+          if (piece && ctx.measureText(piece + ch).width > maxW) { lines.push(piece); piece = ch; }
+          else piece += ch;
+        }
+        cur = piece;
+      } else {
+        cur = word;
+      }
+    } else {
+      cur = test;
+    }
+  }
+  flush();
+  return lines.length ? lines : [''];
+}
+
+// 스토리 PNG(996×1923)의 본문 마지막 줄(endY) 아래 ~ 하단선(1812) 위 여백에
+// 타원형 얇은 테두리 스티커 배지 부적을 랜덤으로 그린다. 본문/하단선과 절대 안 겹치게 자동 축소.
+function drawCharmSticker(ctx, w, h, endY) {
+  const BASE_W = 480, BASE_H = 236, RX = BASE_W / 2, RY = BASE_H / 2;
+  const BOTTOM_LINE_Y = 1812, EDGE_GAP = 28;
+  const zoneTop = endY + EDGE_GAP;
+  const zoneBottom = BOTTOM_LINE_Y - EDGE_GAP;
+  const zoneH = zoneBottom - zoneTop;
+  const zoneW = w * 0.81;
+  if (zoneH < 56) {
+    window.__lastCharm = { drawn: false, endY, zoneTop, zoneBottom, zoneH };
+    return window.__lastCharm;
+  }
+  const scale = Math.min(1, (zoneH - 2) / BASE_H, zoneW / BASE_W);
+  const cx = w * 0.5;
+  const cy = zoneTop + zoneH / 2;
+  const angle = (Math.random() * 6 - 3) * Math.PI / 180; // -3°~3°
+
+  const phrase = pickRandomItem(CHARM_PHRASES);
+  const decoTop = pickRandomItem(CHARM_DECORS);
+  const decoBottom = pickRandomItem(CHARM_DECORS);
+  const sides = [];
+  [-1, 1].forEach(side => {
+    const count = 1 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < count; i++) {
+      sides.push({
+        side,
+        ch: pickRandomItem(CHARM_SIDE_SYMBOLS),
+        x: side * (RX + 20 + Math.random() * 62),
+        y: (Math.random() * 2 - 1) * RY * 0.62,
+        size: 22 + Math.round(Math.random() * 12)
+      });
+    }
+  });
+
+  const topText = sanitizeCharmText(decoTop);
+  const bottomText = sanitizeCharmText(decoBottom);
+  const phraseText = sanitizeCharmText(phrase);
+
+  // 문구 줄바꿈/글자 크기: 기본 32px, 2줄로 균형 있게 들어가도록 자동 축소 (최대 3줄 보장)
+  let phraseSize = 32;
+  let phraseLines = [];
+  const phraseMaxW = 368;
+  for (let sz = 32; sz >= 24; sz--) {
+    ctx.font = `400 ${sz}px Galmuri11, monospace`;
+    const ls = wrapCanvasText(ctx, phraseText, phraseMaxW);
+    if (sz === 32) { phraseSize = 32; phraseLines = ls; }
+    if (ls.length <= 2) { phraseSize = sz; phraseLines = ls; break; }
+    if (ls.length <= 3 && phraseLines.length > 3) { phraseSize = sz; phraseLines = ls; }
+  }
+  const lineH = Math.round(phraseSize * 1.34);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  ctx.scale(scale, scale);
+
+  // 타원 스티커 배경(크림/화이트 살짝) + 얇은 버건디 테두리
+  ctx.beginPath();
+  ctx.ellipse(0, 0, RX - 2, RY - 2, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 252, 246, 0.94)';
+  ctx.fill();
+  ctx.lineWidth = 2.8;
+  ctx.strokeStyle = '#6B141D';
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+
+  // 좌우 +, =, * 기호 산포 (타원 바깥, 종이 안쪽)
+  ctx.fillStyle = '#6B141D';
+  for (const s of sides) {
+    ctx.font = `400 ${s.size}px Galmuri11, monospace`;
+    ctx.fillText(sanitizeCharmText(s.ch), s.x, s.y);
+  }
+
+  // 상·하 데코 (타원 안쪽 폭에 맞게 자동 축소)
+  for (const [text, y] of [[topText, -70], [bottomText, 86]]) {
+    let fs = 22;
+    ctx.font = `400 ${fs}px Galmuri11, monospace`;
+    const tw = ctx.measureText(text).width;
+    const edge = Math.abs(y) + (y < 0 ? fs * 0.78 : fs * 0.12);
+    const chord = RX * Math.sqrt(Math.max(0, 1 - (edge / RY) ** 2));
+    const maxW = Math.max(80, (chord - 14) * 2);
+    if (tw > maxW) fs = Math.max(12, Math.floor(fs * maxW / tw));
+    ctx.font = `400 ${fs}px Galmuri11, monospace`;
+    ctx.fillText(text, 0, y);
+  }
+
+  // 문구 (2~3줄 가운데 정렬)
+  ctx.font = `400 ${phraseSize}px Galmuri11, monospace`;
+  ctx.fillStyle = '#3F171B';
+  const blockH = phraseLines.length * lineH;
+  const blockTop = -blockH / 2;
+  phraseLines.forEach((line, i) => {
+    ctx.fillText(line, 0, blockTop + i * lineH + lineH * 0.74);
+  });
+
+  ctx.restore();
+
+  // 겹침 검증용 메트릭 (디버그/테스트)
+  const halfH = Math.sqrt((RX * Math.sin(angle)) ** 2 + (RY * Math.cos(angle)) ** 2) * scale;
+  const halfW = Math.sqrt((RX * Math.cos(angle)) ** 2 + (RY * Math.sin(angle)) ** 2) * scale;
+  window.__lastCharm = {
+    drawn: true, phrase: phraseText, decoTop: topText, decoBottom: bottomText,
+    sideSymbols: sides.map(s => sanitizeCharmText(s.ch)),
+    endY: +endY.toFixed(1), zoneTop: +zoneTop.toFixed(1), zoneBottom: +zoneBottom.toFixed(1), zoneH: +zoneH.toFixed(1),
+    scale: +scale.toFixed(3), cx, cy, halfW: +halfW.toFixed(1), halfH: +halfH.toFixed(1),
+    top: +(cy - halfH).toFixed(1), bottom: +(cy + halfH).toFixed(1),
+    phraseSize, lineH, lines: phraseLines, angleDeg: +(angle * 180 / Math.PI).toFixed(2),
+    gapAbove: +(cy - halfH - endY).toFixed(1), gapBelow: +(BOTTOM_LINE_Y - (cy + halfH)).toFixed(1)
+  };
+  return window.__lastCharm;
+}
+
+async function renderLetterCanvas(storyMode) {
+  if (storyMode) {
+    try {
+      await document.fonts.load('400 32px Galmuri11', CHARM_PHRASES.join(' ') + CHARM_DECORS.join(' ') + '+ = *');
+      await document.fonts.ready;
+    } catch (e) {}
+  }
   const img = document.getElementById(storyMode ? 'preloadTallLetter' : 'letterBgImg');
   const c = document.createElement('canvas');
   const w = (img && img.naturalWidth) ? img.naturalWidth : 780;
@@ -2513,18 +2869,8 @@ function renderLetterCanvas(storyMode) {
     const lineH = bodySize * 1.62;
     wrapped = [];
     for (const para of rawParas) {
-      if (!para) { wrapped.push(''); continue; }
-      let cur = '';
-      for (const ch of para) {
-        const test = cur + ch;
-        if (ctx.measureText(test).width > maxW) {
-          wrapped.push(cur);
-          cur = ch;
-        } else {
-          cur = test;
-        }
-      }
-      if (cur) wrapped.push(cur);
+      const lines = wrapCanvasText(ctx, para, maxW);
+      for (const l of lines) wrapped.push(l);
     }
     if (startY + wrapped.length * lineH <= maxY) break;
     bodySize -= 2;
@@ -2537,6 +2883,13 @@ function renderLetterCanvas(storyMode) {
     if (line) ctx.fillText(line, w * 0.095, y);
     y += finalLineH;
   });
+  const endY = startY + wrapped.length * finalLineH;
+
+  let charm = null;
+  if (storyMode) charm = drawCharmSticker(ctx, w, h, endY);
+  window.__lastLetterRender = {
+    storyMode, bodySize, lineCount: wrapped.length, startY, endY: +endY.toFixed(1), finalLineH: +finalLineH.toFixed(2), maxY: +maxY.toFixed(1), charm
+  };
 
   return c.toDataURL('image/png');
 }
@@ -2552,9 +2905,9 @@ function triggerDownload(dataUrl, filename) {
   a.remove();
 }
 
-document.getElementById('saveLetterPngBtn').addEventListener('click', () => {
+document.getElementById('saveLetterPngBtn').addEventListener('click', async () => {
   try {
-    const url = renderLetterCanvas(false);
+    const url = await renderLetterCanvas(false);
     document.getElementById('pngImg').src = url;
     const dl = document.getElementById('pngDownloadLink');
     dl.href = url;
@@ -2566,9 +2919,9 @@ document.getElementById('saveLetterPngBtn').addEventListener('click', () => {
   }
 });
 
-document.getElementById('instaGuideBtn').addEventListener('click', () => {
+document.getElementById('instaGuideBtn').addEventListener('click', async () => {
   try {
-    const url = renderLetterCanvas(true);
+    const url = await renderLetterCanvas(true);
     document.getElementById('pngImg').src = url;
     const dl = document.getElementById('pngDownloadLink');
     dl.href = url;
@@ -2622,20 +2975,8 @@ function renderTarotPng() {
     y += 40;
     ctx.fillStyle = '#3A1D1E';
     ctx.font = '400 24px Pretendard, sans-serif';
-    const chars = text.split('');
-    let line = '';
-    for (let i = 0; i < chars.length; i++) {
-      const test = line + chars[i];
-      if (ctx.measureText(test).width > 610) {
-        ctx.fillText(line, 84, y);
-        line = chars[i];
-        y += 38;
-      } else {
-        line = test;
-      }
-    }
-    if (line) {
-      ctx.fillText(line, 84, y);
+    for (const l of wrapCanvasText(ctx, text, 610)) {
+      ctx.fillText(l, 84, y);
       y += 38;
     }
     y += 30;
@@ -2717,10 +3058,77 @@ document.getElementById('replySubmitBtn').addEventListener('click', async () => 
   }
 });
 
-document.getElementById('shareBtn').addEventListener('click', () => {
+// Save & Share: ?preview=1을 뗀 배포 URL을 복사하거나 Web Share API로 바로 공유
+function getShareUrl() {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.delete('preview');
+    u.hash = '';
+    let out = u.toString();
+    if (u.searchParams.toString() === '') out = out.replace(/\?$/, '');
+    return out;
+  } catch (e) {
+    return location.href;
+  }
+}
+
+async function copyShareUrl(url) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    }
+  } catch (e) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, url.length);
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e) {}
+  }
+  showToast(ok ? '링크가 복사됐어요! 붙여넣기만 하면 돼요 🔗' : '링크를 길게 눌러 복사해 주세요!');
+  return ok;
+}
+
+function showShareBox(url) {
   const box = document.getElementById('shareUrlBox');
-  box.textContent = location.href.startsWith('http') ? location.href : '완성 후 웹 호스팅에 올리면 공유 링크가 들어갑니다!';
-  box.style.display = 'block';
+  box.innerHTML = '';
+  const text = document.createElement('div');
+  text.className = 'share-url-text';
+  text.textContent = url;
+  const row = document.createElement('div');
+  row.className = 'share-url-actions';
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'share-copy-btn';
+  copyBtn.textContent = '🔗 링크 복사';
+  copyBtn.addEventListener('click', () => copyShareUrl(url));
+  row.appendChild(copyBtn);
+  box.appendChild(text);
+  box.appendChild(row);
+  box.classList.add('show');
+}
+
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const url = getShareUrl();
+  showShareBox(url);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: '2027 새해 연하장', text: '2027년 첫 편지가 도착했어요 💌', url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await copyShareUrl(url);
 });
 
 </script>

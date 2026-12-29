@@ -1,0 +1,6 @@
+Galmuri11 (https://github.com/quiple/galmuri)
+Copyright (c) 2019-2025 Lee Minseo (quiple@quiple.dev)
+
+This font software is licensed under the SIL Open Font License, Version 1.1.
+License: https://openfontlicense.org
+The font is redistributed unmodified as assets/Galmuri11.woff2 for canvas rendering of the letter charm sticker.
