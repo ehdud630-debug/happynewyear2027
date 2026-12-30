@@ -19,6 +19,9 @@
 <meta name="twitter:description" content="2026년 달력을 뜯고, 2027년 첫 편지와 타로 운세를 받아보세요 💌">
 <meta name="twitter:image" content="https://ehdud630-debug.github.io/happynewyear2027/assets/og-image.png">
 <meta name="theme-color" content="#6C2722">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%236B141D'/%3E%3Crect%20x='11'%20y='19'%20width='42'%20height='30'%20rx='5'%20fill='%23F5ECE3'/%3E%3Cpath%20d='M13.5%2023.5%20L32%2037%20L50.5%2023.5'%20fill='none'%20stroke='%236B141D'%20stroke-width='3.2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='32'%20cy='37'%20r='5.4'%20fill='%23C9A24C'/%3E%3Ccircle%20cx='32'%20cy='37'%20r='2.3'%20fill='%236B141D'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
 @font-face {
   font-family: 'Masa Boo';
@@ -2766,6 +2769,7 @@ document.getElementById('restartBtn').addEventListener('click', () => {
   calDragging = false;
   calTop.classList.remove('torn', 'dragging');
   calTop.style.transform = '';
+  document.getElementById('calMsg').textContent = '캘린더를 눌러서 편지 열어보기!';
   syncStep1State();
   document.getElementById('friendName').value = '';
   document.getElementById('friendName').classList.remove('has-value');
