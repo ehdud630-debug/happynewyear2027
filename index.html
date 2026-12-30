@@ -627,39 +627,82 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* Step 3: Folded Lace Card -> 3D Unfold Letter Inside (Figma PNG) */
+/* Step 3: Folded Lace Card -> 3D Paper-Hinge Unfold Letter Inside (Figma PNG) */
+#step3 {
+  --unfold: 0;
+  --crease-o: 0.28;
+  --refold-o: 0;
+  --sheen-x: 52;
+  --sheen-y: 46;
+  --sheen-o: 0.58;
+  /* 펼침 높이만큼 자리를 미리 확보해 접힘↔펼침 때 화면이 통째로 튀지 않게 */
+  min-height: calc(min(100vw - 28px, 410px) * 1.31325 + 152px);
+}
 .hint-pill { font-size: 11px; color: var(--ink-soft); margin-bottom: 10px; }
 .tilt-stage {
   width: 100%;
   perspective: 1200px;
+  perspective-origin: 50% 42%;
   touch-action: pan-y;
   cursor: grab;
 }
 .tilt-stage:active { cursor: grabbing; }
+.tilt-stage.is-unfolding { cursor: grabbing; }
 .tilt-card {
   width: 100%;
+  position: relative;
   transform-style: preserve-3d;
   transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .tilt-card.dragging { transition: none; }
 
+/* 앞면 레이스 카드: 위쪽 힌지를 축으로 3D 젖혀짐 */
 .folded-lace-card {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  filter: drop-shadow(0 14px 26px rgba(45, 10, 15, 0.22));
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(2px) rotateX(calc(var(--unfold) * 104deg));
+  opacity: clamp(0, calc((0.8 - var(--unfold)) / 0.28), 1);
+  box-shadow:
+    0 26px 38px -14px rgba(45, 10, 15, 0.42),
+    0 12px 20px -9px rgba(45, 10, 15, 0.30),
+    0 4px 6px -1px rgba(45, 10, 15, 0.40),
+    0 1px 2px rgba(45, 10, 15, 0.34);
   cursor: pointer;
-  position: relative;
-  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  will-change: transform, opacity;
+  scale: 1;
+  transition: scale 200ms ease;
+  animation: gentleFloatPaper 4.8s ease-in-out infinite;
 }
-.folded-lace-card:active { transform: scale(0.98); }
+.folded-lace-card:active { scale: 0.985; }
+#step3.is-dragging-fold .folded-lace-card { scale: 0.992; }
+#step3.is-dragging-fold .folded-lace-card,
+#step3.is-animating .folded-lace-card { animation-play-state: paused; }
+.tilt-stage.is-open .folded-lace-card,
+.tilt-stage.is-unfolding .folded-lace-card {
+  pointer-events: none;
+}
 .folded-lace-card img {
   width: 100%;
   height: auto;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 .lace-tap-badge {
   position: absolute;
   right: 12px;
   bottom: 10px;
+  z-index: 3;
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(255, 253, 251, 0.9);
@@ -668,20 +711,92 @@ body {
   font-weight: 700;
   letter-spacing: 0.04em;
   box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+  pointer-events: none;
 }
 
+/* 안쪽 편지지: 뒤에서 아래로 펼쳐지며 바닥에 내려앉음 */
 .unfolded-wrap {
-  display: none;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  filter: drop-shadow(0 14px 26px rgba(45, 10, 15, 0.22));
-  transform-origin: center top;
-  animation: unfoldLetter 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  position: relative;
+  border-radius: 3px;
+  transform-origin: 50% 0%;
+  transform: rotateX(calc((1 - var(--unfold)) * -78deg));
+  opacity: clamp(0, calc(var(--unfold) * 14), 1);
+  box-shadow:
+    0 30px 44px -16px rgba(45, 10, 15, 0.34),
+    0 14px 24px -11px rgba(45, 10, 15, 0.24),
+    0 4px 7px -1px rgba(45, 10, 15, 0.36),
+    0 1px 2px rgba(45, 10, 15, 0.28);
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 .unfolded-wrap.show { display: block; }
-@keyframes unfoldLetter {
-  0% { opacity: 0.35; transform: rotateX(-58deg) scaleY(0.75); }
-  100% { opacity: 1; transform: rotateX(0deg) scaleY(1); }
+.tilt-stage.is-open .unfolded-wrap { pointer-events: auto; }
+
+/* 코튼지 결 + 1px 상단 안쪽 하이라이트(종이 테두리 입체감) */
+.folded-lace-card::before,
+.unfolded-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 250, 240, 0.34) 0px, rgba(255, 250, 240, 0.10) 1px, rgba(255, 250, 240, 0) 2.5px),
+    linear-gradient(to right, rgba(255, 250, 240, 0.16) 0px, rgba(255, 250, 240, 0) 1.5px),
+    linear-gradient(to left, rgba(48, 12, 14, 0.14) 0px, rgba(48, 12, 14, 0) 2px),
+    linear-gradient(to top, rgba(48, 12, 14, 0.16) 0px, rgba(48, 12, 14, 0) 2px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 150px 150px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+
+/* 실시간 빛결(sheen): 손가락·마우스·기울기를 따라 종이 위를 스치는 따뜻한 반사 */
+.folded-lace-card::after,
+.unfolded-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: linear-gradient(112deg,
+    rgba(255, 251, 240, 0) 36%,
+    rgba(255, 246, 224, 0.30) 44%,
+    rgba(255, 235, 190, 0.50) 50%,
+    rgba(255, 246, 224, 0.30) 56%,
+    rgba(255, 251, 240, 0) 64%);
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  background-position: calc(var(--sheen-x) * 1%) calc(var(--sheen-y) * 1%);
+  opacity: var(--sheen-o);
+  transition: opacity 260ms ease;
+}
+#step3.is-sheen-sweeping .folded-lace-card::after,
+#step3.is-sheen-sweeping .unfolded-wrap::after { transition: none; }
+
+/* 가운데 옅은 수평 접힘선 그림자 (펼치는 동안 진해졌다가 완전히 펴지면 은은하게) */
+.letter-crease {
+  position: absolute;
+  left: 3.2%;
+  right: 3.2%;
+  top: 50%;
+  height: 30px;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(86, 48, 38, 0) 0%,
+    rgba(86, 48, 38, 0.10) 38%,
+    rgba(86, 48, 38, 0.22) 48%,
+    rgba(255, 250, 238, 0.30) 52%,
+    rgba(86, 48, 38, 0.12) 60%,
+    rgba(86, 48, 38, 0) 100%);
+  opacity: var(--crease-o);
 }
 .letter-bg-img {
   width: 100%;
@@ -692,6 +807,7 @@ body {
   position: absolute;
   left: 16.0%;
   top: 20.4%;
+  z-index: 3;
   font-family: Pretendard, -apple-system, sans-serif;
   font-size: 11px;
   font-weight: 400;
@@ -705,6 +821,7 @@ body {
   right: 11.2%;
   top: 37%;
   bottom: 11%;
+  z-index: 3;
   padding-right: 4px;
   font-size: 13px;
   line-height: 1.85;
@@ -957,11 +1074,6 @@ body {
 }
 
 /* Unfolded Letter Inside (Figma IMG_5749) */
-.unfolded-wrap.show { display: block; }
-@keyframes unfoldLetter {
-  0% { opacity: 0.35; transform: rotateX(-58deg) scaleY(0.75); }
-  100% { opacity: 1; transform: rotateX(0deg) scaleY(1); }
-}
 .postcard-body {
   background: #F6EFE6;
   padding: 18px 16px 20px;
@@ -1024,14 +1136,15 @@ body {
 }
 .stamp.stamped .stamp-mark { opacity: 0.92; transform: scale(1) rotate(-14deg); }
 /* 2027 우표칸 소인 도장 (탭하면 쾅) */
-#stampBtn { -webkit-tap-highlight-color: transparent; }
+#stampBtn { -webkit-tap-highlight-color: transparent; z-index: 3; }
 #stampBtn .postmark {
   position: absolute;
   inset: -10%;
   width: 120%;
   height: 120%;
   opacity: 0;
-  transform: scale(1.8) rotate(-22deg);
+  /* 숨어 있을 때도 scale(1.8) 유령 박스가 가로 스크롤 영역을 밀어내지 않게 최종 크기로 대기 */
+  transform: scale(1) rotate(-14deg);
   transform-origin: 50% 50%;
   pointer-events: none;
   overflow: visible;
@@ -1047,7 +1160,12 @@ body {
   100% { opacity: 0.88; transform: scale(1) rotate(-14deg); }
 }
 .refold-btn {
-  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(var(--refold-o, 0) * 10px);
+  height: calc(var(--refold-o, 0) * 32px);
+  min-height: 0;
   appearance: none;
   border: 1px solid rgba(107, 20, 29, 0.32);
   background: rgba(255, 253, 250, 0.78);
@@ -1057,13 +1175,50 @@ body {
   text-decoration: underline;
   text-underline-offset: 3px;
   letter-spacing: 0.01em;
-  padding: 6px 14px;
+  padding: 0 14px;
   border-radius: 999px;
-  min-height: 32px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: var(--refold-o, 0);
+  pointer-events: none;
+  transition: opacity 180ms ease;
 }
+.refold-btn.ready { pointer-events: auto; }
 .refold-btn:active { background: rgba(107, 20, 29, 0.1); }
+
+/* step4·step5에서 편지(step3)로 돌아가는 보조 버튼 */
+.step-nav-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  width: 100%;
+}
+.back-letter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  border: 1px solid rgba(107, 20, 29, 0.32);
+  background: rgba(255, 253, 250, 0.82);
+  color: #6B141D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 0 16px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(45, 10, 15, 0.08);
+  transition: background 160ms ease, transform 160ms ease;
+}
+.back-letter-btn:active { background: rgba(107, 20, 29, 0.12); transform: scale(0.97); }
 
 .pc-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 12px; align-items: start; }
 .mini-polaroid {
@@ -1393,9 +1548,12 @@ html, body {
   0%, 100% { transform: translateY(0px); }
   50%      { transform: translateY(-5px); }
 }
+@keyframes gentleFloatPaper {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -5px; }
+}
 .cal-wrap,
-.name-card-wrap,
-.folded-lace-card {
+.name-card-wrap {
   animation: gentleFloat 4.8s ease-in-out infinite;
 }
 .env-wrap:not(.unsealed):not(.opened):not(.rise) {
@@ -1497,15 +1655,16 @@ html, body {
 
   <!-- 3. 접힌 레이스 편지 -> 3D 펼쳐지는 편지지 내부 -->
   <section class="step" id="step3">
-    <div class="hint-pill" id="step3Hint">👆 편지를 눌러 펼쳐보세요!</div>
+    <div class="hint-pill" id="step3Hint">👆 편지를 누르거나 위로 쓱 올려 펼쳐보세요!</div>
     <div class="tilt-stage" id="tiltStage">
       <div class="tilt-card" id="tiltCard">
-        <div class="folded-lace-card" id="foldedLaceCard">
-          <img src="assets/lace-cover.png" alt="Just a little note for you">
-          <div class="lace-tap-badge">TAP TO UNFOLD 💌</div>
+        <div class="folded-lace-card" id="foldedLaceCard" role="button" tabindex="0" aria-label="연하장 편지 펼치기">
+          <img src="assets/lace-cover.png" alt="Just a little note for you" draggable="false">
+          <div class="lace-tap-badge">TAP · SWIPE UP 💌</div>
         </div>
         <div class="unfolded-wrap" id="unfoldedWrap">
-          <img class="letter-bg-img" id="letterBgImg" src="assets/letter-paper.png" alt="2027 편지지">
+          <img class="letter-bg-img" id="letterBgImg" src="assets/letter-paper.png" alt="2027 편지지" draggable="false">
+          <div class="letter-crease" id="letterFoldCrease" aria-hidden="true"></div>
           <div class="letter-overlay-to" id="letterTo">친구야</div>
           <div class="letter-overlay-body" id="letterBody"></div>
           <div class="letter-scroll-track" id="letterScrollTrack" aria-hidden="true">
@@ -1528,7 +1687,7 @@ html, body {
         <img id="preloadTallLetter" src="assets/letter-paper-tall.png" alt="" style="display:none;">
       </div>
     </div>
-    <button class="refold-btn" id="refoldBtn" type="button" style="display:none;">편지 겉면 다시 보기</button>
+    <button class="refold-btn" id="refoldBtn" type="button" aria-hidden="true">편지 겉면 다시 보기</button>
 
     <div class="dock">
       <button class="dock-btn" id="saveLetterPngBtn" type="button">PNG 저장</button>
@@ -1558,6 +1717,9 @@ html, body {
         </div>
       </div>
     </div>
+    <div class="step-nav-row">
+      <button class="back-letter-btn" id="step4BackBtn" type="button">← 편지 다시 보기</button>
+    </div>
     <div class="dock">
       <button class="dock-btn" id="savePngBtn" type="button">PNG 저장</button>
       <button class="dock-btn active" id="toStep5Btn" type="button">다음 →</button>
@@ -1583,6 +1745,10 @@ html, body {
       </div>
     </div>
     <div class="share-url-box" id="shareUrlBox" style="margin-top:8px;"></div>
+    <div class="step-nav-row">
+      <button class="back-letter-btn" id="step5BackBtn" type="button">← 편지 다시 보기</button>
+      <button class="back-letter-btn" id="step5FortuneBtn" type="button">← 운세 다시 보기</button>
+    </div>
     <div class="dock">
       <button class="dock-btn accent" id="replyFormBtn" type="button">한마디 남기기</button>
       <button class="dock-btn" id="shareBtn" type="button">Save &amp; Share</button>
@@ -2208,34 +2374,8 @@ function startOpeningWith(name, data) {
   }, 1450);
   setTimeout(() => {
     goStep('step3');
-    showFoldedState(true);
+    showFoldedState(true, false);
   }, 2400);
-}
-
-function showFoldedState(folded) {
-  const lace = document.getElementById('foldedLaceCard');
-  const unfolded = document.getElementById('unfoldedWrap');
-  const hint = document.getElementById('step3Hint');
-  const refold = document.getElementById('refoldBtn');
-  if (folded) {
-    lace.style.display = 'block';
-    unfolded.classList.remove('show');
-    hint.textContent = '👆 편지를 눌러 펼쳐보세요!';
-    refold.style.display = 'none';
-  } else {
-    lace.style.display = 'none';
-    unfolded.classList.add('show');
-    hint.textContent = '👆 편지를 드래그해 보거나 우표 칸을 눌러보세요!';
-    refold.style.display = 'inline-block';
-    if (window.fireAmbientBurst) {
-      window.fireAmbientBurst(window.innerWidth * 0.5, window.innerHeight * 0.38, 'sparkle');
-    }
-    const lb = document.getElementById('letterBody');
-    if (lb) lb.scrollTop = 0;
-    requestAnimationFrame(() => updateLetterScrollUI());
-    setTimeout(() => updateLetterScrollUI(), 260);
-    setTimeout(() => updateLetterScrollUI(), 680);
-  }
 }
 
 function updateLetterScrollUI() {
@@ -2557,20 +2697,401 @@ document.getElementById('openEnvBtn').addEventListener('click', () => {
   startOpeningWith(matched.name, matched.data);
 });
 
-// 3D Tilt drag
+// 3D Tilt drag + Step 3 paper-hinge unfold
 const tiltStage = document.getElementById('tiltStage');
 const tiltCard = document.getElementById('tiltCard');
 let tilting = false, startX = 0, startY = 0;
 
+// ===== Step 3: 3D 종이 힌지 펼침 · 드래그 · 빛결 · 촉감 컨트롤러 =====
+const step3El = document.getElementById('step3');
+const foldedLaceCard = document.getElementById('foldedLaceCard');
+const unfoldedWrap = document.getElementById('unfoldedWrap');
+const step3HintEl = document.getElementById('step3Hint');
+const refoldBtn = document.getElementById('refoldBtn');
+
+const FOLD_COVER_DEG = 104;   // 앞면 카드가 상단 힌지를 축으로 젖혀지는 최대 각도
+const FOLD_LETTER_DEG = 78;   // 편지지가 뒤에서 펼쳐지는 각도
+const FOLD_THRESHOLD = 0.35;  // 드래그로 펼침이 확정되는 비율
+const FOLDED_HINT = '👆 편지를 누르거나 위로 쓱 올려 펼쳐보세요!';
+const UNFOLDED_HINT = '👆 편지를 드래그해 보거나 우표 칸을 눌러보세요!';
+const FOLD_REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+const fold = {
+  p: 0,
+  open: false,
+  animating: false,
+  dragging: false,
+  tracking: false,
+  pointerId: null,
+  startX: 0,
+  startY: 0,
+  tapCancelled: false,
+  suppressClickUntil: 0,
+  raf: 0,
+  target: null,
+  lastW: 0,
+  sheenSweeping: false,
+  sheenTimer: 0
+};
+
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
 function isLetterUnfolded() {
-  const uw = document.getElementById('unfoldedWrap');
-  return !!(uw && uw.classList.contains('show'));
+  return !!(unfoldedWrap && fold.open && unfoldedWrap.classList.contains('show'));
 }
 
+function foldMetrics() {
+  let w = tiltStage.clientWidth || tiltCard.clientWidth || 0;
+  if (w > 0) fold.lastW = w; else w = fold.lastW || 362;
+  return { w: w, coverH: w * 567 / 996, letterH: w * 1308 / 996 };
+}
+
+function applyUnfold(p) {
+  const q = clamp01(p);
+  fold.p = q;
+  const degToRad = Math.PI / 180;
+  step3El.style.setProperty('--unfold', q.toFixed(4));
+  // 접힘선 음영: 펼쳐지는 동안 진해졌다가 완전히 펴지면 은은하게 옅어짐
+  const crease = 0.26 + 0.74 * Math.sin(Math.PI * q);
+  step3El.style.setProperty('--crease-o', crease.toFixed(3));
+  // [편지 겉면 다시 보기] 버튼은 펼침이 거의 끝나갈 때 부드럽게 나타남
+  let ro = clamp01((q - 0.62) / 0.32);
+  ro = ro * ro * (3 - 2 * ro);
+  step3El.style.setProperty('--refold-o', ro.toFixed(3));
+  // stage 높이는 실제 종이의 시각적 높이를 따라가 접힘↔펼침 사이 빈 틈·튐이 없음
+  const m = foldMetrics();
+  const coverVis = m.coverH * Math.max(0, Math.cos(q * FOLD_COVER_DEG * degToRad));
+  const letterVis = m.letterH * Math.cos((1 - q) * FOLD_LETTER_DEG * degToRad);
+  const h = Math.max(coverVis, letterVis);
+  tiltCard.style.height = h.toFixed(2) + 'px';
+  tiltStage.classList.toggle('is-unfolding', q > 0.0005 && q < 0.9995);
+  tiltStage.classList.toggle('is-open', q >= 0.9995 && fold.open);
+}
+
+function setFoldHint(isOpen) {
+  step3HintEl.textContent = isOpen ? UNFOLDED_HINT : FOLDED_HINT;
+}
+
+function pulseFoldHaptic() {
+  try {
+    if (navigator.vibrate) navigator.vibrate([12, 30, 8]);
+  } catch (e) {}
+}
+
+function fireFoldSparkle() {
+  if (!window.fireAmbientBurst) return;
+  const r = unfoldedWrap.getBoundingClientRect();
+  if (!r.width) return;
+  const cx = r.left + r.width / 2;
+  const cy = r.top + Math.min(r.height * 0.34, 240);
+  window.fireAmbientBurst(cx, cy, 'sparkle');
+  setTimeout(() => {
+    if (window.fireAmbientBurst) {
+      window.fireAmbientBurst(cx + r.width * 0.2, cy - r.height * 0.06, 'sparkle');
+    }
+  }, 130);
+}
+
+function easeOutPaper(t) { return 1 - Math.pow(1 - t, 2.2); }
+function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+function stopFoldAnim() {
+  if (fold.raf) { cancelAnimationFrame(fold.raf); fold.raf = 0; }
+  fold.animating = false;
+  step3El.classList.remove('is-animating', 'is-sheen-sweeping');
+}
+
+function settleSheen() {
+  fold.sheenSweeping = false;
+  step3El.classList.remove('is-sheen-sweeping');
+  step3El.style.setProperty('--sheen-o', '0.58');
+  step3El.style.setProperty('--sheen-x', '52');
+  step3El.style.setProperty('--sheen-y', '46');
+}
+
+function ensureFoldOpenUi() {
+  fold.open = true;
+  applyUnfold(1);
+  unfoldedWrap.classList.add('show');
+  refoldBtn.classList.add('ready');
+  refoldBtn.removeAttribute('aria-hidden');
+  setFoldHint(true);
+}
+
+function finishFoldOpen() {
+  fold.raf = 0;
+  fold.animating = false;
+  fold.target = null;
+  fold.dragging = false;
+  fold.tracking = false;
+  fold.pointerId = null;
+  step3El.classList.remove('is-animating', 'is-dragging-fold');
+  fold.sheenSweeping = false;
+  step3El.classList.remove('is-sheen-sweeping');
+  step3El.style.setProperty('--sheen-o', '0.58');
+  ensureFoldOpenUi();
+  // 다 펼쳐진 순간: 본문 스크롤 UI 갱신 + 톡 촉감 + 반짝이 가루
+  const lb = document.getElementById('letterBody');
+  if (lb) lb.scrollTop = 0;
+  requestAnimationFrame(() => updateLetterScrollUI());
+  setTimeout(() => updateLetterScrollUI(), 260);
+  setTimeout(() => updateLetterScrollUI(), 680);
+  pulseFoldHaptic();
+  fireFoldSparkle();
+}
+
+function finishFoldClosed() {
+  fold.raf = 0;
+  fold.animating = false;
+  fold.target = null;
+  fold.open = false;
+  fold.dragging = false;
+  fold.tracking = false;
+  fold.pointerId = null;
+  step3El.classList.remove('is-animating', 'is-dragging-fold');
+  unfoldedWrap.classList.remove('show');
+  refoldBtn.classList.remove('ready');
+  refoldBtn.setAttribute('aria-hidden', 'true');
+  setFoldHint(false);
+  applyUnfold(0);
+  settleSheen();
+}
+
+function animateFoldTo(target, opts) {
+  opts = opts || {};
+  stopFoldAnim();
+  const from = fold.p;
+  const to = clamp01(target);
+  fold.target = to;
+  if (Math.abs(to - from) < 0.001 || FOLD_REDUCED_MOTION) {
+    if (to >= 0.999) finishFoldOpen();
+    else finishFoldClosed();
+    return;
+  }
+  fold.animating = true;
+  step3El.classList.add('is-animating');
+  const duration = opts.duration || 760;
+  const ease = opts.ease || easeOutPaper;
+  const sweep = !!opts.sheenSweep;
+  if (sweep) {
+    fold.sheenSweeping = true;
+    step3El.classList.add('is-sheen-sweeping');
+  }
+  const start = performance.now();
+  const step = (now) => {
+    const t = clamp01((now - start) / duration);
+    const e = ease(t);
+    applyUnfold(from + (to - from) * e);
+    if (sweep) {
+      // 펼쳐지는 동안 빛결이 왼쪽→오른쪽으로 사악~ 한 번 스침
+      step3El.style.setProperty('--sheen-x', (86 - 72 * e).toFixed(2));
+      step3El.style.setProperty('--sheen-y', (52 - 24 * Math.sin(Math.PI * e)).toFixed(2));
+      step3El.style.setProperty('--sheen-o', (0.55 + 0.45 * Math.sin(Math.PI * clamp01(e * 1.1))).toFixed(3));
+    }
+    if (t < 1) {
+      fold.raf = requestAnimationFrame(step);
+    } else {
+      fold.raf = 0;
+      if (to >= 0.999) finishFoldOpen();
+      else finishFoldClosed();
+    }
+  };
+  fold.raf = requestAnimationFrame(step);
+}
+
+function showFoldedState(folded, animate) {
+  const shouldAnimate = animate === undefined ? !folded : !!animate;
+  if (folded) {
+    if (!shouldAnimate) {
+      // step3 진입/초기화: 즉시 접힌 상태로
+      stopFoldAnim();
+      fold.open = false;
+      fold.dragging = false;
+      fold.tracking = false;
+      fold.pointerId = null;
+      fold.target = null;
+      step3El.classList.remove('is-dragging-fold');
+      unfoldedWrap.classList.remove('show');
+      refoldBtn.classList.remove('ready');
+      refoldBtn.setAttribute('aria-hidden', 'true');
+      setFoldHint(false);
+      applyUnfold(0);
+      settleSheen();
+      const lb = document.getElementById('letterBody');
+      if (lb) lb.scrollTop = 0;
+      tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      tilting = false;
+      return;
+    }
+    // 다시 접기 (펼쳐져 있을 때만)
+    if (fold.animating && fold.target === 0) return;
+    if (!fold.open) return;
+    unfoldedWrap.classList.remove('show');
+    refoldBtn.classList.remove('ready');
+    refoldBtn.setAttribute('aria-hidden', 'true');
+    animateFoldTo(0, { duration: 640, ease: easeInOutCubic });
+    return;
+  }
+  // 펼치기 (탭 또는 step4·5에서 편지 다시 보기)
+  if (fold.open && !fold.animating) {
+    ensureFoldOpenUi();
+    requestAnimationFrame(() => updateLetterScrollUI());
+    return;
+  }
+  if (fold.animating && fold.target === 1) return;
+  unfoldedWrap.classList.add('show');
+  animateFoldTo(1, { duration: 860, ease: easeOutPaper, sheenSweep: true });
+}
+
+// --- 위로 쓱 드래그해서 펼치기 (Pointer Events + 구형 터치 폴백) ---
+function foldDragRange() {
+  const m = foldMetrics();
+  return Math.max(120, m.coverH * 0.92);
+}
+
+function onFoldPointerDown(e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (fold.open || fold.animating || fold.dragging || fold.tracking) return;
+  fold.tracking = true;
+  fold.dragging = false;
+  fold.tapCancelled = false;
+  fold.pointerId = e.pointerId;
+  fold.startX = e.clientX;
+  fold.startY = e.clientY;
+  try {
+    if (foldedLaceCard.setPointerCapture) foldedLaceCard.setPointerCapture(e.pointerId);
+  } catch (err) {}
+}
+
+function onFoldPointerMove(e) {
+  if (!fold.tracking || e.pointerId !== fold.pointerId) return;
+  const dx = e.clientX - fold.startX;
+  const dy = fold.startY - e.clientY; // 위로 올리면 +
+  if (!fold.dragging) {
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 6) return;
+    if (dy > 4 && dy > Math.abs(dx) * 0.6) {
+      fold.dragging = true;
+      fold.tapCancelled = true;
+      step3El.classList.add('is-dragging-fold');
+      stopFoldAnim();
+    } else {
+      if (dist > 9) fold.tapCancelled = true;
+      return;
+    }
+  }
+  if (fold.dragging) {
+    applyUnfold(clamp01(dy / foldDragRange()));
+  }
+}
+
+function endFoldPointer(e, cancelled) {
+  if (!fold.tracking) return;
+  if (e && e.pointerId !== undefined && e.pointerId !== fold.pointerId) return;
+  const wasDragging = fold.dragging;
+  const pid = fold.pointerId;
+  fold.tracking = false;
+  fold.dragging = false;
+  fold.pointerId = null;
+  try {
+    if (foldedLaceCard.releasePointerCapture && foldedLaceCard.hasPointerCapture && foldedLaceCard.hasPointerCapture(pid)) {
+      foldedLaceCard.releasePointerCapture(pid);
+    }
+  } catch (err) {}
+  if (wasDragging) {
+    fold.tapCancelled = true;
+    step3El.classList.remove('is-dragging-fold');
+    fold.suppressClickUntil = performance.now() + 520;
+    const p = fold.p;
+    if (!cancelled && p >= FOLD_THRESHOLD) {
+      unfoldedWrap.classList.add('show');
+      animateFoldTo(1, { duration: 460 + 240 * (1 - p), ease: easeOutCubic, sheenSweep: true });
+    } else {
+      animateFoldTo(0, { duration: 340 + 160 * p, ease: easeOutCubic });
+    }
+  }
+}
+
+if (window.PointerEvent) {
+  foldedLaceCard.addEventListener('pointerdown', onFoldPointerDown);
+  foldedLaceCard.addEventListener('pointermove', onFoldPointerMove);
+  foldedLaceCard.addEventListener('pointerup', (e) => endFoldPointer(e, false));
+  foldedLaceCard.addEventListener('pointercancel', (e) => endFoldPointer(e, true));
+  foldedLaceCard.addEventListener('lostpointercapture', (e) => {
+    if (fold.tracking && e.pointerId === fold.pointerId) endFoldPointer(e, fold.dragging);
+  });
+} else {
+  // Pointer Events가 없는 구형 iOS Safari용 터치 폴백
+  foldedLaceCard.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    onFoldPointerDown({ pointerType: 'touch', button: 0, pointerId: t.identifier, clientX: t.clientX, clientY: t.clientY });
+  }, { passive: true });
+  foldedLaceCard.addEventListener('touchmove', (e) => {
+    if (!fold.tracking) return;
+    let t = null;
+    for (let i = 0; i < e.changedTouches.length; i++) {
+      if (e.changedTouches[i].identifier === fold.pointerId) { t = e.changedTouches[i]; break; }
+    }
+    if (!t) return;
+    if (fold.dragging && e.cancelable) e.preventDefault();
+    onFoldPointerMove({ pointerId: t.identifier, clientX: t.clientX, clientY: t.clientY });
+  }, { passive: false });
+  foldedLaceCard.addEventListener('touchend', (e) => {
+    for (let i = 0; i < e.changedTouches.length; i++) {
+      if (e.changedTouches[i].identifier === fold.pointerId) { endFoldPointer({ pointerId: e.changedTouches[i].identifier }, false); break; }
+    }
+  }, { passive: true });
+  foldedLaceCard.addEventListener('touchcancel', (e) => {
+    let id = fold.pointerId;
+    for (let i = 0; i < e.changedTouches.length; i++) {
+      if (e.changedTouches[i].identifier === fold.pointerId) { id = e.changedTouches[i].identifier; break; }
+    }
+    endFoldPointer({ pointerId: id }, true);
+  }, { passive: true });
+}
+
+// --- 실시간 빛결(sheen): 손가락·마우스 위치를 따라 종이 위를 스침 ---
+function updateSheenFromPoint(clientX, clientY) {
+  if (fold.sheenSweeping) return;
+  const r = tiltStage.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const nx = clamp01((clientX - r.left) / r.width);
+  const ny = clamp01((clientY - r.top) / r.height);
+  step3El.style.setProperty('--sheen-x', (75 - 50 * nx).toFixed(2));
+  step3El.style.setProperty('--sheen-y', (70 - 40 * ny).toFixed(2));
+  step3El.style.setProperty('--sheen-o', '0.95');
+  clearTimeout(fold.sheenTimer);
+  fold.sheenTimer = setTimeout(() => {
+    if (!fold.sheenSweeping && !fold.animating) step3El.style.setProperty('--sheen-o', '0.58');
+  }, 520);
+}
+step3El.addEventListener('pointermove', (e) => updateSheenFromPoint(e.clientX, e.clientY), { passive: true });
+step3El.addEventListener('touchmove', (e) => {
+  const t = e.touches && e.touches[0];
+  if (t) updateSheenFromPoint(t.clientX, t.clientY);
+}, { passive: true });
+step3El.addEventListener('pointerleave', () => {
+  clearTimeout(fold.sheenTimer);
+  if (!fold.sheenSweeping && !fold.animating) step3El.style.setProperty('--sheen-o', '0.58');
+});
+
+window.addEventListener('resize', () => {
+  if (step3El.classList.contains('active')) applyUnfold(fold.p);
+});
+window.addEventListener('orientationchange', () => {
+  setTimeout(() => {
+    if (step3El.classList.contains('active')) applyUnfold(fold.p);
+  }, 220);
+});
+
+// --- 펼친 편지지 3D 틸트 드래그 (펼친 상태에서만) ---
 tiltStage.addEventListener('pointerdown', (e) => {
+  if (!fold.open || fold.animating) return; // 접힌 상태에서는 펼침 제스처가 우선
   if (e.target.closest('#stampBtn') || e.target.closest('#polaroidBtn')) return;
   // 펼친 상태에서는 편지 본문 터치를 tilt가 가로채지 않게 (세로 스크롤 보장)
-  if (isLetterUnfolded() && e.target.closest('#letterBody')) return;
+  if (e.target.closest('#letterBody')) return;
   tilting = true;
   startX = e.clientX;
   startY = e.clientY;
@@ -2591,13 +3112,24 @@ function resetTilt() {
 window.addEventListener('pointerup', resetTilt);
 window.addEventListener('pointercancel', resetTilt);
 
-document.getElementById('foldedLaceCard').addEventListener('click', (e) => {
-  showFoldedState(false);
+foldedLaceCard.addEventListener('click', (e) => {
+  if (performance.now() < fold.suppressClickUntil) return;
+  if (fold.open || fold.animating) return;
+  if (fold.tapCancelled) { fold.tapCancelled = false; return; }
   const r = e.currentTarget.getBoundingClientRect();
   burstParticles(r.left + r.width / 2, r.top + r.height / 2, ['💌','✨','❤️']);
+  showFoldedState(false);
 });
-document.getElementById('refoldBtn').addEventListener('click', () => {
-  showFoldedState(true);
+foldedLaceCard.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    if (fold.open || fold.animating) return;
+    foldedLaceCard.click();
+  }
+});
+refoldBtn.addEventListener('click', () => {
+  if (!fold.open || fold.animating) return;
+  showFoldedState(true, true);
 });
 
 const stampBtn = document.getElementById('stampBtn');
@@ -2780,7 +3312,36 @@ function buildTarotDeck() {
 
 document.getElementById('toStep4Btn').addEventListener('click', () => {
   goStep('step4');
-  buildTarotDeck();
+  if (!tarotPicked) {
+    buildTarotDeck();
+  } else {
+    // 편지를 다시 보고 돌아와도 이미 뽑은 운세/부적이 초기화되지 않게 유지
+    const fr = document.getElementById('fortuneReveal');
+    if (fr) fr.classList.add('show');
+    const stage = document.getElementById('tarotStage');
+    if (stage) stage.style.display = 'none';
+    const hint = document.getElementById('tarotHint');
+    if (hint) hint.style.display = 'none';
+  }
+});
+
+// step4·step5에서 편지(step3)로 돌아가기
+function returnToLetterView() {
+  goStep('step3');
+  showFoldedState(false); // 이미 펼쳐진 상태면 그대로, 접혀 있으면 펼침 애니메이션
+  requestAnimationFrame(() => { applyUnfold(fold.p); updateLetterScrollUI(); });
+  setTimeout(() => { applyUnfold(fold.p); updateLetterScrollUI(); }, 260);
+}
+document.getElementById('step4BackBtn').addEventListener('click', returnToLetterView);
+document.getElementById('step5BackBtn').addEventListener('click', returnToLetterView);
+document.getElementById('step5FortuneBtn').addEventListener('click', () => {
+  goStep('step4');
+  if (tarotPicked) {
+    const fr = document.getElementById('fortuneReveal');
+    if (fr) fr.classList.add('show');
+  } else {
+    requestAnimationFrame(() => { if (window.buildTarotDeck && !document.getElementById('tarotStage').children.length) buildTarotDeck(); });
+  }
 });
 
 document.getElementById('toStep5Btn').addEventListener('click', () => {
