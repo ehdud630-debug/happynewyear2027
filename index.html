@@ -2035,6 +2035,7 @@ function burstParticles(x, y, emojis = ['✨','❤️','🎉','💌']) {
 }
 
 let demoUnlocked = false;
+let calStartY = 0, calDragging = false, calTorn = false;
 const isPreviewMode = location.search.includes('preview=1') || !location.hostname.includes('github.io');
 
 function is2027Ready() {
@@ -2292,7 +2293,6 @@ function showToast(msg) {
 
 // Step 1: Drag or Tap Tear-off Calendar (2026 -> 2027)
 const calTop = document.getElementById('calTop');
-let calStartY = 0, calDragging = false, calTorn = false;
 
 function tearCalendar() {
   if (calTorn) return;
