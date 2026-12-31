@@ -281,6 +281,7 @@ body {
   width: 48.5%;
   height: auto;
   display: block;
+  pointer-events: none;
 }
 .cal-msg {
   position: absolute;
@@ -343,6 +344,9 @@ body {
   transform-origin: 50% 0%;
   transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease;
   filter: drop-shadow(0 8px 14px rgba(42, 20, 18, 0.18));
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .cal-top.dragging { transition: none; cursor: grabbing; }
 .cal-top.torn {
@@ -2315,14 +2319,14 @@ calTop.addEventListener('pointerdown', (e) => {
   calDragging = true;
   calStartY = e.clientY;
   calTop.classList.add('dragging');
-  calTop.setPointerCapture(e.pointerId);
+  try { calTop.setPointerCapture(e.pointerId); } catch (_) {}
 });
 calTop.addEventListener('pointermove', (e) => {
   if (!calDragging || calTorn) return;
   const dy = e.clientY - calStartY;
   if (dy > 0) {
     calTop.style.transform = `translateY(${dy * 0.85}px) rotate(${dy * 0.06}deg)`;
-    if (dy > 48) tearCalendar();
+    if (dy > 24) tearCalendar();
   }
 });
 calTop.addEventListener('pointerup', (e) => {
@@ -2330,11 +2334,24 @@ calTop.addEventListener('pointerup', (e) => {
   calDragging = false;
   calTop.classList.remove('dragging');
   const dy = e.clientY - calStartY;
-  if (Math.abs(dy) < 10) {
+  if (dy >= -20) {
     tearCalendar();
   } else {
     calTop.style.transform = '';
   }
+});
+calTop.addEventListener('pointercancel', () => {
+  calDragging = false;
+  calTop.classList.remove('dragging');
+  calTop.style.transform = '';
+});
+calTop.addEventListener('click', () => {
+  if (calTorn) return;
+  if (!is2027Ready()) {
+    showToast('아직 2027년이 아니에요! 00시까지 조금만 기다려요 ⏳');
+    return;
+  }
+  tearCalendar();
 });
 
 document.querySelectorAll('.chip').forEach(btn => {
